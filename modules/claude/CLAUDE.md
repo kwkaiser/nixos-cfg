@@ -33,6 +33,10 @@ When work splits into independent streams across one or more repos, suggest `tmt
 - `tmt ls --json -p` reports each task's session, agent status, per-repo dirty/unpushed state and PR status; use it to track progress
 - `tmt done -y <topic>` removes a task only if it is safe to; `tmt gc -y` cleans up tasks whose PRs are merged or closed
 
+- Prefer subscribing over polling: `tmt events -f --children --json [--type <t,...>]` under Monitor streams events from tasks you spawned; `tmt wait -t <topic> --until finished,blocked` blocks on one (`idle,waiting,exited` for agent activity; `waiting` means a permission prompt)
+- In a child task, report with `tmt status running|blocked|finished "<msg>"`
+- `tmt send -t <topic> "<msg>"` messages another task's agent (including a parent); it arrives as context, and `tmt inbox` reads anything pending
+
 # Git & Pull requests
 
 ## Pull requests
