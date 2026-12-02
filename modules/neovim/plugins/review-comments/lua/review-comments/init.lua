@@ -51,7 +51,7 @@ function M.focus_panel()
   end
 end
 
-local preamble = "This is a structured LOCAL review block. Please address comments or answer questions."
+local preamble = "This is a structured LOCAL review block. Please address comments or answer questions. Provide a bulleted summary per review item, unless review items are duplicates."
 
 local function attr(value)
   return (tostring(value):gsub('"', "&quot;"))
