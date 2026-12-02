@@ -239,7 +239,17 @@
       trap 'kill "$overlay_pid" 2>/dev/null' EXIT
       ${chrome-devtools-mcp}/bin/chrome-devtools-mcp "$@"
     '';
+
+    lilaSkills = [
+      "gh-pr-cleanup"
+    ];
   in {
+    home.file = lib.listToAttrs (map (name:
+      lib.nameValuePair ".claude/skills/${name}" {
+        source = "${inputs.lila-skills}/skills/${name}";
+      })
+    lilaSkills);
+
     home.packages = with pkgs; [
       lila-auth-cli
       gh

@@ -26,6 +26,11 @@
       flake = false;
     };
 
+    lila-skills = {
+      url = "git+ssh://git@github.com/lilasci-dev/skills";
+      flake = false;
+    };
+
     firefox-addons = {
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
