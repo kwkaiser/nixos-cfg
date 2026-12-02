@@ -696,6 +696,22 @@
         "url": "ssh://git@github.com/lilasci-dev/lila-auth-cli"
       }
     },
+    "lila-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795982347,
+        "narHash": "sha256-azBVHcDw4i5XC//oArqNsVbNaNS4HgVNFmfl2BgUmrU=",
+        "ref": "refs/heads/main",
+        "rev": "a1846a7d85bcd654ad6aa52f22ba0706e268ac27",
+        "revCount": 331,
+        "type": "git",
+        "url": "ssh://git@github.com/lilasci-dev/skills"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/lilasci-dev/skills"
+      }
+    },
     "mnw": {
       "locked": {
         "lastModified": 1784154424,
@@ -931,6 +947,7 @@
         "hyprland": "hyprland",
         "import-tree": "import-tree",
         "lila-auth-cli": "lila-auth-cli",
+        "lila-skills": "lila-skills",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-darwin-cached": "nixpkgs-darwin-cached",
