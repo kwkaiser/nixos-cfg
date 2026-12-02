@@ -53,7 +53,7 @@ end
 
 local preamble = [[
 This is a structured LOCAL review/question block. In your response:
-  - Refer to each comment by its ID
+  - Refer to each comment by its numeric id (e.g. "Comment 1")
   - Please address address each of the specified items and describe the changes made for each item with no more than two bullets.
   - If multiple comments are roughly equivalent, consolidate the feedback into one response.
 ]]
@@ -69,10 +69,10 @@ local function indent(depth, lines)
   end, lines)
 end
 
-local function format_comment(c)
+local function format_comment(c, id)
   local range = c.line_start == c.line_end and tostring(c.line_start)
     or string.format("%d-%d", c.line_start, c.line_end)
-  local lines = { string.format('<comment lines="%s" side="%s">', range, attr(c.side)) }
+  local lines = { string.format('<comment id="%d" lines="%s" side="%s">', id, range, attr(c.side)) }
 
   if vim.api.nvim_buf_is_valid(c.bufnr) then
     local code = vim.api.nvim_buf_get_lines(c.bufnr, c.line_start - 1, c.line_end, false)
@@ -103,6 +103,7 @@ local function format_comments(comments, refs)
   if refs then
     lines[1] = string.format('<review branch="%s" base="%s">', attr(refs.branch), attr(refs.base))
   end
+  local id = 0
   for _, file in ipairs(order) do
     local group = by_file[file]
     table.sort(group, function(a, b)
@@ -111,7 +112,8 @@ local function format_comments(comments, refs)
     end)
     table.insert(lines, string.format('  <file path="%s">', attr(file)))
     for _, c in ipairs(group) do
-      vim.list_extend(lines, indent(2, format_comment(c)))
+      id = id + 1
+      vim.list_extend(lines, indent(2, format_comment(c, id)))
     end
     table.insert(lines, "  </file>")
   end
