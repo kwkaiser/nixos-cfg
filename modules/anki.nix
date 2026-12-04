@@ -66,6 +66,7 @@ in
       };
 
       home.packages = [
+        pkgs.entr
         (pkgs.writeShellScriptBin "sanki" ''
           set -euo pipefail
 
