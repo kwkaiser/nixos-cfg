@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796362876,
-        "narHash": "sha256-Fa7A8WvSxY1Tg+XfZVN3fxHLVS8zxzYbJ+FeGQK5E5w=",
+        "lastModified": 1796421615,
+        "narHash": "sha256-XH5tzwRue66Ynlc7Fhyy9Kak7pWpTnd28Z/bbzouc+0=",
         "ref": "refs/heads/main",
-        "rev": "559df8032c29afad3de272137e35e8835033e823",
-        "revCount": 9,
+        "rev": "a76c11700bab54a311da393e9f915d91b68376df",
+        "revCount": 11,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/anki"
       },
@@ -331,11 +331,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796401240,
+        "narHash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
         "type": "github"
       },
       "original": {
