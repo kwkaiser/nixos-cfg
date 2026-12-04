@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796339300,
-        "narHash": "sha256-jhRR86EHacBwF3aeVd/BDWS6msXaZY8JKi3wEKEg/1U=",
+        "lastModified": 1796360811,
+        "narHash": "sha256-uSWMKrQzsBH0xhhwszqGSUBYDtUXL2Oj/DjKQqZjt94=",
         "ref": "refs/heads/main",
-        "rev": "e523062df48cd0733aa8fd6ca61e0f528dcd5f21",
-        "revCount": 7,
+        "rev": "f5d47f841d8339675ff603edb693fd1d668374a7",
+        "revCount": 8,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/anki"
       },
@@ -150,11 +150,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1796333415,
-        "narHash": "sha256-K8PVRQnAIjGksJGCIxn1pmQT8C0HzqiZQHYX3VekETo=",
+        "lastModified": 1796356972,
+        "narHash": "sha256-SwQP5PBg4LnaF5bW7lpaNaEC4DZVMYPYczzeNvMfoCo=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "c45ceda4d1cbe1b6b69d800f895efd987b6fb8cf",
+        "rev": "856c59ed46297a3d1c189092e1e906845a94fda1",
         "type": "gitlab"
       },
       "original": {
@@ -734,11 +734,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796097184,
-        "narHash": "sha256-ODt8fCTzG7Ijfja5S9j9Ea9Gle0XJrbeVRwuCG58ut8=",
+        "lastModified": 1796352728,
+        "narHash": "sha256-WCJhx2FSyKfD6WUafVV0uQdMSzxHh6deihCY1P5zvRg=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "1722c669c27ac41528d73e4933f4bbede026f34b",
+        "rev": "577bc862f3874459327c8b4cdf40c276c7e3f496",
         "type": "github"
       },
       "original": {
