@@ -23,7 +23,10 @@
         cd ~/Documents/nixos-cfg 2>/dev/null || cd ~/Documents/personal/nixos-cfg || exit 1
         ${
           if isDarwin
-          then "sudo nix run nix-darwin -- switch --flake .#${flakeHost}"
+          then ''
+            system=$(nix build --no-link --print-out-paths .#darwinConfigurations.${flakeHost}.system) || exit 1
+            sudo nix-env -p /nix/var/nix/profiles/system --set "$system" && sudo "$system/activate"
+          ''
           else "sudo nixos-rebuild switch --flake .#${flakeHost}"
         }
       '')

@@ -230,6 +230,7 @@
           lsp.formatOnSave = true;
 
           languages = {
+            enableTreesitter = true;
             beancount = {
               enable = true;
               format.enable = true;
