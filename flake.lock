@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796502603,
-        "narHash": "sha256-drepkF2x9LXX/98/2PnS2UY2x4m6kfnxuFn8Rs7OWi8=",
+        "lastModified": 1796505023,
+        "narHash": "sha256-4jpCgVhughoCpXhyaZ1Yy+wCY8PERjQL0zzKENUGO3E=",
         "ref": "refs/heads/main",
-        "rev": "63a04c03a274efff4319ca09d539e6684e68002e",
-        "revCount": 18,
+        "rev": "fe0ca948bb459455b61c52db77fccd74b026518a",
+        "revCount": 19,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/anki"
       },
@@ -699,11 +699,11 @@
     "lila-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796365735,
-        "narHash": "sha256-NFctANwOFCI+9940XQcvxI1AodacCaY3OOie/lMIgrU=",
+        "lastModified": 1796503657,
+        "narHash": "sha256-ErAZYeolekOUr3MX5WTW9hYL3phbzgLVpAYFX9dku04=",
         "ref": "refs/heads/main",
-        "rev": "35c6f20b89c30663dacdec03b9738c3e9760da51",
-        "revCount": 335,
+        "rev": "f297233b1b7a85a58277be48016ac5572c1efee3",
+        "revCount": 336,
         "type": "git",
         "url": "ssh://git@github.com/lilasci-dev/skills"
       },
