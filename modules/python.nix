@@ -4,7 +4,10 @@ in
   mkHmFeature "python" (
     {pkgs, ...}: {
       home.packages = with pkgs; [
-        python3
+        (python3.withPackages (ps: [
+          ps.pytest
+          ps.pytest-timeout
+        ]))
         uv
         (pipx.overridePythonAttrs (old: {
           doCheck = false;
