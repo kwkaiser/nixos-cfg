@@ -54,12 +54,14 @@ in
     in {
       programs.anki = {
         enable = true;
-        addons = [
-          pkgs.ankiAddons.anki-connect
-          customAddons.hello-world
-          customAddons.dynamic-llm
-          ignoreLauncherFileOpen
-        ];
+        addons =
+          [
+            pkgs.ankiAddons.anki-connect
+            customAddons.hello-world
+            customAddons.dynamic-llm
+            ignoreLauncherFileOpen
+          ]
+          ++ lib.optional (customAddons ? leetcode) customAddons.leetcode;
         profiles."User 1".sync = {
           inherit usernameFile keyFile;
         };
