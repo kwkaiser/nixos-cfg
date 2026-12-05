@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796489763,
-        "narHash": "sha256-YcHIaqsqn+YMK6LErDd3ydOtDTf0YEhtVJscOHUWiVk=",
+        "lastModified": 1796502603,
+        "narHash": "sha256-drepkF2x9LXX/98/2PnS2UY2x4m6kfnxuFn8Rs7OWi8=",
         "ref": "refs/heads/main",
-        "rev": "2011201600cc9a6119cf4b5b99b235d542006ad3",
-        "revCount": 17,
+        "rev": "63a04c03a274efff4319ca09d539e6684e68002e",
+        "revCount": 18,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/anki"
       },
