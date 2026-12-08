@@ -259,6 +259,7 @@
       typescript
       vtsls
       ssm-session-manager-plugin
+      copier
 
       (writeShellScriptBin "asso" ''
         profile="''${1:-''${AWS_PROFILE:-}}"
