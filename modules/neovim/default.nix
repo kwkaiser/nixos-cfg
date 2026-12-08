@@ -720,7 +720,7 @@
             {
               key = "<leader>P";
               mode = "n";
-              action = "<cmd>Markview toggle<CR>";
+              action = "<cmd>MarkdownPreview<CR>";
               desc = "Toggle markdown preview";
             }
             {
