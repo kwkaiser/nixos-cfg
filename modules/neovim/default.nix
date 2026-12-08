@@ -504,6 +504,7 @@
               };
             };
           };
+          utility.preview.markdownPreview.enable = true;
           utility.snacks-nvim = {
             enable = true;
             setupOpts = {
