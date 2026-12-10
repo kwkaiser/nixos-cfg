@@ -260,6 +260,7 @@
       vtsls
       ssm-session-manager-plugin
       copier
+      temporal-cli
 
       (writeShellScriptBin "asso" ''
         profile="''${1:-''${AWS_PROFILE:-}}"
