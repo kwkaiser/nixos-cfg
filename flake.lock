@@ -699,11 +699,11 @@
     "lila-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796847039,
-        "narHash": "sha256-VDMAybrMjE1ixESIiFa5wfkRyAFGit/r54079OEiPCg=",
+        "lastModified": 1796931960,
+        "narHash": "sha256-itOtNXp7pVlzqIA6wkuVHA4F3my9sknECEZ9+z/zzlk=",
         "ref": "refs/heads/main",
-        "rev": "b4ac1ee5913292eea276429402a0d6a5005bd226",
-        "revCount": 339,
+        "rev": "2b447eb16a4c65f160e401ef72f1d0c2fc88e638",
+        "revCount": 340,
         "type": "git",
         "url": "ssh://git@github.com/lilasci-dev/skills"
       },
