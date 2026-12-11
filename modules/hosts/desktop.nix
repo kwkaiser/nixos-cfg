@@ -56,6 +56,7 @@
           claude
           anki
           zotero
+          newsflash
           tf2
         ]
         ++ [
