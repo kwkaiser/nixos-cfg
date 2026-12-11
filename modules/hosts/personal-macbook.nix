@@ -13,6 +13,7 @@
         stylix
 
         anki
+        eilmeldung
         aero
         macos-minimal
         macos-no-autostart
