@@ -19,7 +19,7 @@
       postInstall = "mv $out/bin/${pname} $out/bin/lila-auth";
     };
 
-    mkLimsMcp = url: {
+    mkLilaMcp = url: {
       type = "http";
       inherit url;
       oauth = {
@@ -326,9 +326,13 @@
         ];
       };
 
-      lims-dev = mkLimsMcp "https://lims-mcp-dev.solo.lilasci.io/mcp";
-      lims-staging = mkLimsMcp "https://lims-mcp-staging.ripley.lilasci.io/mcp";
-      lims-prod = mkLimsMcp "https://lims-mcp-prod.ride.lilasci.io/mcp";
+      lims-dev = mkLilaMcp "https://lims-mcp-dev.solo.lilasci.io/mcp";
+      lims-staging = mkLilaMcp "https://lims-mcp-staging.ripley.lilasci.io/mcp";
+      lims-prod = mkLilaMcp "https://lims-mcp-prod.ride.lilasci.io/mcp";
+
+      plans-dev = mkLilaMcp "https://plans-mcp-dev.solo.lilasci.io/mcp";
+      plans-staging = mkLilaMcp "https://plans-mcp-staging.ripley.lilasci.io/mcp";
+      plans-prod = mkLilaMcp "https://plans-mcp-prod.ride.lilasci.io/mcp";
     };
   };
 in {
