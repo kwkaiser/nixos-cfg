@@ -30,12 +30,8 @@ When work splits into independent streams across one or more repos, suggest `tmt
 
 - `tmt new -d --prompt "<instructions>" <base> <topic> [repo...]` creates worktrees on `u/kwkaiser/<topic>-1` and starts a session whose agent begins on those instructions (`--prompt-file <path>` for longer briefs). Always pass `-d` so my terminal isn't switched to the new session
 - `tmt add -t <topic> <repo>` converts a read-only symlinked repo in a task into a worktree
-- `tmt ls --json -p` reports each task's session, agent status, per-repo dirty/unpushed state and PR status; use it to track progress
+- `tmt ls --json -p` reports each task's session, setup status, per-repo dirty/unpushed state and PR status; use it to track progress
 - `tmt done -y <topic>` removes a task only if it is safe to; `tmt gc -y` cleans up tasks whose PRs are merged or closed
-
-- Prefer subscribing over polling: `tmt events -f --children --json [--type <t,...>]` under Monitor streams events from tasks you spawned; `tmt wait -t <topic> --until finished,blocked` blocks on one (`idle,waiting,exited` for agent activity; `waiting` means a permission prompt)
-- In a child task, report with `tmt status running|blocked|finished "<msg>"`
-- `tmt send -t <topic> "<msg>"` messages another task's agent (including a parent); it arrives as context, and `tmt inbox` reads anything pending
 
 # Git & Pull requests
 
