@@ -289,6 +289,8 @@
       }
     '';
 
+    mine.claude.extraInstructions = builtins.readFile ./CLAUDE.md;
+
     mine.claude.extraMcpServers = {
       sentry = {
         type = "http";
