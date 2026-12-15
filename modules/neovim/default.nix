@@ -24,6 +24,18 @@
       excludeShellChecks = ["SC2016"];
       text = builtins.readFile ./nvim-open.sh;
     };
+    mkdp-css = pkgs.runCommand "mkdp-markdown.css" {} ''
+      cat ${pkgs.vimPlugins.markdown-preview-nvim}/app/_static/markdown.css > $out
+      cat >> $out <<'EOF'
+      #page-ctn {
+        max-width: 95vw;
+      }
+      .markdown-body table {
+        width: max-content;
+        max-width: 100%;
+      }
+      EOF
+    '';
   in {
     imports = [./_ts.nix];
 
@@ -85,6 +97,7 @@
         vim = {
           vimAlias = false; # Handled via shell function above
           globals.mapleader = " ";
+          globals.mkdp_markdown_css = "${mkdp-css}";
           clipboard = {
             enable = true;
             registers = "unnamedplus";
