@@ -129,11 +129,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797255597,
-        "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
+        "lastModified": 1797487853,
+        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
+        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
         "type": "github"
       },
       "original": {
@@ -150,11 +150,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797393774,
-        "narHash": "sha256-xtz9x3mjywhcX4xrBFyJ1epCOvvdkfM1u6Olt0640WY=",
+        "lastModified": 1797480175,
+        "narHash": "sha256-sopLgSrHfF9igaezJQAnBHQEy50W+8bl37r1BJsJc70=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "c511df3cc6a723855fac753ef5e6f2a343fcef44",
+        "rev": "383b5a51f3f934c795f056118f1ef2164ad612fb",
         "type": "gitlab"
       },
       "original": {
@@ -699,11 +699,11 @@
     "lila-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796931960,
-        "narHash": "sha256-itOtNXp7pVlzqIA6wkuVHA4F3my9sknECEZ9+z/zzlk=",
+        "lastModified": 1797451816,
+        "narHash": "sha256-pWU1D3JtLUF/5FA90FaOuwPOW7d4uve1yrtZC3wSGIg=",
         "ref": "refs/heads/main",
-        "rev": "2b447eb16a4c65f160e401ef72f1d0c2fc88e638",
-        "revCount": 340,
+        "rev": "7298309b90ecd64d89b61a94595829333d2f16a1",
+        "revCount": 354,
         "type": "git",
         "url": "ssh://git@github.com/lilasci-dev/skills"
       },
@@ -734,11 +734,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797294600,
-        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
+        "lastModified": 1797468427,
+        "narHash": "sha256-HVb6hf9ZKZqFM4t+FsRSGw7o5kDUiDBu3b0m8f62pRc=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+        "rev": "6243c96409db44b509eb82bd0fefb04944c30bea",
         "type": "github"
       },
       "original": {
@@ -800,11 +800,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797417905,
-        "narHash": "sha256-Rx5cckh6Eub2e0hDbXIFSzCKvI3SZkzFXZpXB2Lzxio=",
+        "lastModified": 1797480587,
+        "narHash": "sha256-oJS9wgbwopFNIeUPD0j0g/+32r4wIsyfgfb4TVJ682s=",
         "owner": "bandithedoge",
         "repo": "nixpkgs-firefox-darwin",
-        "rev": "a268bc8eddb83c1ccbb4c50e06d765847bcfd6de",
+        "rev": "9cd078b55b3ccb3175aac1c05ed0d8735474f5fa",
         "type": "github"
       },
       "original": {
