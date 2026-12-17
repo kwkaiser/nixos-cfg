@@ -6,7 +6,7 @@ pkgs.mkShell {
   packages = [
     pkgs.nodejs_22
     pkgs.opentofu
-    pkgs.flyctl
+    (import ./flyctl.nix { inherit pkgs; })
     pkgs.skopeo
   ];
 }

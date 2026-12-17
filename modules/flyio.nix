@@ -5,10 +5,11 @@ in
 mkHmFeature "flyio" (
   { pkgs, ... }:
   let
+    flyctl = import ../flyctl.nix { inherit pkgs; };
     devboxCli = pkgs.writeShellApplication {
       name = "devbox-fly";
       runtimeInputs = [
-        pkgs.flyctl
+        flyctl
         pkgs.jq
       ];
       text = ''
@@ -72,7 +73,7 @@ mkHmFeature "flyio" (
     };
   in
   {
-    home.packages = with pkgs; [
+    home.packages = [
       flyctl
       devboxCli
     ];
