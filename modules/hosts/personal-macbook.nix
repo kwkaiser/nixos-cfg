@@ -48,6 +48,7 @@
         flyio
         codex
         firebase
+        openbooks
         typst
         wireguard
         sikarugir
