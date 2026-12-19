@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, inputs }:
 pkgs.mkShell {
   # nodejs provides npx, used to run the opnsense MCP server declared in
   # .mcp.json - its OPNSENSE_URL/API_KEY/API_SECRET come from the
@@ -6,7 +6,7 @@ pkgs.mkShell {
   packages = [
     pkgs.nodejs_22
     pkgs.opentofu
-    (import ./flyctl.nix { inherit pkgs; })
+    inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.flyctl
     pkgs.skopeo
   ];
 }

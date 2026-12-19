@@ -3,9 +3,9 @@ let
   inherit (import ../dendritic-lib.nix { inherit lib; }) mkHmFeature;
 in
 mkHmFeature "flyio" (
-  { pkgs, ... }:
+  { pkgs, inputs, ... }:
   let
-    flyctl = import ../flyctl.nix { inherit pkgs; };
+    flyctl = inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.flyctl;
     devboxCli = pkgs.writeShellApplication {
       name = "devbox-fly";
       runtimeInputs = [
