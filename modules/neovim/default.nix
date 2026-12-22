@@ -517,7 +517,10 @@
               };
             };
           };
-          utility.preview.markdownPreview.enable = true;
+          utility.preview.markdownPreview = {
+            enable = true;
+            autoClose = false;
+          };
           utility.snacks-nvim = {
             enable = true;
             setupOpts = {
@@ -764,6 +767,7 @@
           luaConfigRC.file-location = builtins.readFile ./file-location.lua;
           luaConfigRC.open-pr = builtins.readFile ./open-pr.lua;
           luaConfigRC.osc52-clipboard = builtins.readFile ./osc52-clipboard.lua;
+          luaConfigRC.mkdp-reload = builtins.readFile ./mkdp-reload.lua;
         };
       };
     };
