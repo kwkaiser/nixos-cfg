@@ -27,7 +27,7 @@ in {
     # registry instead (config.homeManager.modules.*) - wired in by the
     # caller (../devbox/image.nix), since this file has no access to the
     # flake-parts top-level config on its own.
-    inputs.nvf.homeManagerModules.default
+    inputs.nvf.homeModules.default
   ];
 
   home.username = "root";

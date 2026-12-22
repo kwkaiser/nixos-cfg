@@ -55,6 +55,7 @@ in {
     programs.opencode = {
       enable = true;
       mutableSettings = true;
+      tui = lib.mkForce {};
       cli = {
         theme = lib.mkIf (config.programs.opencode.themes ? stylix) {name = "stylix";};
         session.sidebar = "hide";

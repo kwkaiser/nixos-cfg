@@ -17,7 +17,7 @@ let
         extraSpecialArgs = { inherit inputs; };
         sharedModules = [
           inputs.stylix.homeModules.stylix
-          inputs.nvf.homeManagerModules.default
+          inputs.nvf.homeModules.default
         ] ++ extraSharedModules;
         users.${config.mine.username}.imports = [ hmRoot ];
       };
