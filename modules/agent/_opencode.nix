@@ -52,7 +52,20 @@ in {
       })
       cfg.resolved;
 
-    programs.opencode.enable = true;
+    programs.opencode = {
+      enable = true;
+      mutableSettings = true;
+      cli = {
+        theme = lib.mkIf (config.programs.opencode.themes ? stylix) {name = "stylix";};
+        session.sidebar = "hide";
+        plugins = [
+          {
+            package = "@leohenon/opencode-vim-plugin@0.2.1";
+            options.enabled = true;
+          }
+        ];
+      };
+    };
 
     xdg.configFile = lib.mkMerge (lib.mapAttrsToList profileFiles cfg.resolved);
   };

@@ -41,6 +41,8 @@
     '')
     cfg.resolved);
 
+  opencodeCliLayer = config.xdg.configFile."opencode/home-manager-cli.json".source or null;
+
   profileEnvKeys = lib.unique (lib.concatMap (p: lib.attrNames p.env) (lib.attrValues cfg.resolved));
 
   launchers = {
@@ -53,6 +55,10 @@
     opencode = ''
       export OPENCODE_CONFIG_DIR="$opencode_config_dir"
       export OPENCODE_DB="$opencode_db"
+      ${lib.optionalString (opencodeCliLayer != null) ''
+        OPENCODE_CLI_CONFIG_CONTENT="$(cat ${opencodeCliLayer})"
+        export OPENCODE_CLI_CONFIG_CONTENT
+      ''}
       flags=(--standalone --auto)
       if [ $# -gt 0 ]; then
         flags+=(--prompt "$1")
