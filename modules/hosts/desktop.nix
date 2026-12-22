@@ -53,7 +53,7 @@
           tmux
           tmt
           work
-          claude
+          agent
           anki
           zotero
           newsflash
@@ -89,7 +89,10 @@
       # this is the only nixos host that imports hyprland. Plain assignment
       # (not mkDefault) so it wins over stylix.nix's mkDefault-false baseline
       # without a same-priority conflict.
-      home-manager.users.${config.mine.username}.dconf.enable = true;
+      home-manager.users.${config.mine.username} = {
+        dconf.enable = true;
+        mine.agent.claude.enable = true;
+      };
     }
   );
 }

@@ -6,8 +6,8 @@
 }: let
   # Plain-tmux equivalent of the tmuxinator-based `tma` on the main
   # workstation, without the ~94MiB ruby/tmuxinator dependency - this box
-  # only ever needs the one fixed claude/editor/driver layout. `ccp` comes
-  # from the imported claude module, resolved via $PATH at runtime.
+  # only ever needs the one fixed agent/editor/driver layout. `agent` comes
+  # from the imported agent module, resolved via $PATH at runtime.
   tma = pkgs.writeShellScriptBin "tma" ''
     set -euo pipefail
     dir="''${1:-$HOME}"
@@ -15,15 +15,15 @@
     if tmux has-session -t "$session" 2>/dev/null; then
       exec tmux attach -t "$session"
     fi
-    tmux new-session -d -s "$session" -n claude -c "$dir" 'ccpm'
+    tmux new-session -d -s "$session" -n agent -c "$dir" 'agent'
     tmux new-window -t "$session" -n editor -c "$dir"
     tmux new-window -t "$session" -n driver -c "$dir"
-    tmux select-window -t "$session:claude"
+    tmux select-window -t "$session:agent"
     exec tmux attach -t "$session"
   '';
 in {
   imports = [
-    # git/neovim/claude/codex home-manager config comes from the dendritic
+    # git/neovim/agent home-manager config comes from the dendritic
     # registry instead (config.homeManager.modules.*) - wired in by the
     # caller (../devbox/image.nix), since this file has no access to the
     # flake-parts top-level config on its own.

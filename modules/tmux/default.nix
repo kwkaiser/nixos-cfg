@@ -12,7 +12,7 @@ mkHmFeature "tmux" (
     # once so `tma` can splice in a runtime name/root at invocation time.
     tmaWindowsYaml = yaml.generate "tma-windows.yml" {
       windows = [
-        { claude = "clear && ccp"; }
+        { agent = "clear && agent"; }
         { editor = "clear"; }
         { driver = "clear"; }
       ];

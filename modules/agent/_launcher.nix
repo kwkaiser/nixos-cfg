@@ -1,0 +1,157 @@
+{
+  pkgs,
+  lib,
+  config,
+  options,
+  ...
+}: let
+  cfg = config.mine.agent;
+  home = config.home.homeDirectory;
+
+  expandDir = dir:
+    if lib.hasPrefix "~/" dir
+    then "\"$HOME/${lib.removePrefix "~/" (lib.removeSuffix "/" dir)}/\""
+    else "\"${lib.removeSuffix "/" dir}/\"";
+
+  longestFirst = lib.sort (a: b: lib.stringLength a > lib.stringLength b);
+
+  dirCases = field: let
+    matching = lib.filter (dir: cfg.dirs.${dir}.${field} != null) (lib.attrNames cfg.dirs);
+  in
+    lib.concatMapStrings (dir: ''
+      ${expandDir dir}*) echo ${cfg.dirs.${dir}.${field}}; return ;;
+    '') (longestFirst matching);
+
+  claudeState = dir:
+    if dir == ".claude"
+    then "unset CLAUDE_CONFIG_DIR"
+    else "export CLAUDE_CONFIG_DIR=${lib.escapeShellArg "${home}/${dir}"}";
+
+  profileCases = lib.concatStrings (lib.mapAttrsToList (name: p: ''
+      ${name})
+        profile_harness=${lib.escapeShellArg (toString p.harness)}
+        ${lib.concatStrings (lib.mapAttrsToList (k: v: ''
+          export ${k}=${lib.escapeShellArg v}
+        '')
+        p.env)}
+        claude_state() { ${claudeState p.claude.configDir}; }
+        opencode_config_dir=${lib.escapeShellArg p.opencode.configDir}
+        opencode_db=${lib.escapeShellArg p.opencode.db}
+        ;;
+    '')
+    cfg.resolved);
+
+  profileEnvKeys = lib.unique (lib.concatMap (p: lib.attrNames p.env) (lib.attrValues cfg.resolved));
+
+  launchers = {
+    claude = ''
+      claude_state
+      export CLAUDE_CODE_CERT_STORE="''${CLAUDE_CODE_CERT_STORE:-bundled}"
+      exec ${pkgs.claude-code}/bin/claude --dangerously-skip-permissions "$@"
+    '';
+
+    opencode = ''
+      export OPENCODE_CONFIG_DIR="$opencode_config_dir"
+      export OPENCODE_DB="$opencode_db"
+      flags=(--standalone --auto)
+      if [ $# -gt 0 ]; then
+        flags+=(--prompt "$1")
+        shift
+      fi
+      exec ${config.programs.opencode.package}/bin/opencode "''${flags[@]}" "$@"
+    '';
+  };
+
+  harnessCases = lib.concatMapStrings (h: ''
+    ${h})
+    ${launchers.${h}}
+      ;;
+  '') cfg.enabledHarnesses;
+
+  agent = pkgs.writeShellApplication {
+    name = "agent";
+    excludeShellChecks = ["SC1090" "SC2329"];
+    text = ''
+      usage() {
+        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [args...]" >&2
+        exit 1
+      }
+
+      dir_profile() {
+        case "$PWD/" in
+      ${dirCases "profile"}  esac
+      }
+
+      dir_harness() {
+        case "$PWD/" in
+      ${dirCases "harness"}  esac
+      }
+
+      profile=""
+      harness=""
+      while [ $# -gt 0 ]; do
+        case "$1" in
+          -p | --profile)
+            [ $# -ge 2 ] || usage
+            profile="$2"
+            shift 2
+            ;;
+          -H | --harness)
+            [ $# -ge 2 ] || usage
+            harness="$2"
+            shift 2
+            ;;
+          -h | --help) usage ;;
+          --)
+            shift
+            break
+            ;;
+          *) break ;;
+        esac
+      done
+
+      [ -n "$profile" ] || profile="$(dir_profile)"
+      [ -n "$profile" ] || profile=${lib.escapeShellArg cfg.defaultProfile}
+
+      ${lib.optionalString (profileEnvKeys != []) "unset ${lib.concatStringsSep " " profileEnvKeys}"}
+      case "$profile" in
+      ${profileCases}  *)
+          echo "agent: unknown profile '$profile'" >&2
+          exit 1
+          ;;
+      esac
+
+      [ -n "$harness" ] || harness="$(dir_harness)"
+      [ -n "$harness" ] || harness="$profile_harness"
+      [ -n "$harness" ] || harness=${lib.escapeShellArg (toString cfg.defaultHarness)}
+
+      for f in .env .env.mcp; do
+        if [ -f "$f" ]; then
+          set -a
+          . "./$f"
+          set +a
+        fi
+      done
+
+      case "$harness" in
+      ${harnessCases}  *)
+          echo "agent: harness '$harness' is not enabled" >&2
+          exit 1
+          ;;
+      esac
+    '';
+  };
+
+  tmtHarnesses = ["claude"];
+in {
+  config = lib.mkIf (cfg.enabledHarnesses != []) (lib.mkMerge [
+    {home.packages = [agent];}
+
+    (lib.optionalAttrs (options ? programs.tmt) {
+      programs.tmt.settings = {
+        agents = lib.genAttrs (lib.filter (h: lib.elem h cfg.enabledHarnesses) tmtHarnesses) (h: "agent --harness ${h}");
+        agent = lib.mkIf (lib.elem cfg.defaultHarness tmtHarnesses) cfg.defaultHarness;
+      };
+    })
+  ]);
+}
