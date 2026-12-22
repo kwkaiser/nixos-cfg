@@ -148,10 +148,19 @@
     '';
   };
 
+  agentCompletion = pkgs.writeTextDir "share/zsh/site-functions/_agent" ''
+    #compdef agent
+    _arguments -s \
+      '(-p --profile)'{-p,--profile}'[profile to launch under]:profile:(${lib.concatStringsSep " " (lib.attrNames cfg.profiles)})' \
+      '(-H --harness)'{-H,--harness}'[harness to launch]:harness:(${lib.concatStringsSep " " cfg.enabledHarnesses})' \
+      '(- *)'{-h,--help}'[show usage]' \
+      '*::args:_files'
+  '';
+
   tmtHarnesses = ["claude"];
 in {
   config = lib.mkIf (cfg.enabledHarnesses != []) (lib.mkMerge [
-    {home.packages = [agent];}
+    {home.packages = [agent agentCompletion];}
 
     (lib.optionalAttrs (options ? programs.tmt) {
       programs.tmt.settings = {
