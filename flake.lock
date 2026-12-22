@@ -8,11 +8,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797823494,
-        "narHash": "sha256-Abv+H2qW4wfS74qDTGHRXzmgijZFrs22ZodUOtxdnto=",
+        "lastModified": 1797964892,
+        "narHash": "sha256-tvSHqKI32GGXFbfANeWN2in/uzGrCINIJl5k9496A6g=",
         "ref": "refs/heads/main",
-        "rev": "bad4401f0bfe58aeb94b5340a774e5dafd01f803",
-        "revCount": 30,
+        "rev": "979e3dc5cf5e218b373bc2ae5fa3c533ad902661",
+        "revCount": 33,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/anki"
       },
@@ -129,11 +129,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797487853,
-        "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
+        "lastModified": 1797949780,
+        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
+        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
         "type": "github"
       },
       "original": {
@@ -150,11 +150,11 @@
       },
       "locked": {
         "dir": "pkgs/firefox-addons",
-        "lastModified": 1797739376,
-        "narHash": "sha256-QwazafgYx7lbhNtMmQ8E4KlnTMiY3/GpHqTXFRnU/WI=",
+        "lastModified": 1797912191,
+        "narHash": "sha256-fQ305eq+I0weFl89NoV/tWJy0DKZQMnoheQbXyGnSr4=",
         "owner": "rycee",
         "repo": "nur-expressions",
-        "rev": "b3a48abcd61ca9689b2244c589015cf301c2d5d0",
+        "rev": "7e3dc5542c76a778703fe7b71a7cd0016be40eaa",
         "type": "gitlab"
       },
       "original": {
@@ -331,11 +331,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797815796,
-        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -699,11 +699,11 @@
     "lila-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797624342,
-        "narHash": "sha256-xT/IMKEinZPOOaq7XcokJAwTB9ZvsIPE34OPeIcVqu0=",
+        "lastModified": 1797909762,
+        "narHash": "sha256-SEoi+8hNPUPiWT0QbwyRvukOwDmYS3vFljFJzm2uwSo=",
         "ref": "refs/heads/main",
-        "rev": "8982fff695c65452a0478106613b26125a5a8f83",
-        "revCount": 357,
+        "rev": "7758321bdbf4b7f5c3ff695dc58ef2364c9192e2",
+        "revCount": 363,
         "type": "git",
         "url": "ssh://git@github.com/lilasci-dev/skills"
       },
@@ -734,11 +734,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797704897,
-        "narHash": "sha256-zSyRea/mnNy15YCqh1lnbk+9x14NIbIjcvKBaXjFzQk=",
+        "lastModified": 1797826184,
+        "narHash": "sha256-F3Q/AtsAfCZYh64tM68Z9QYr+jjX+nSj7g2GjlFd0eo=",
         "owner": "LnL7",
         "repo": "nix-darwin",
-        "rev": "1396a335e0dc37fe89054a3ebb8dca21361af30d",
+        "rev": "b5cf18e386c429d26c9e53d47b03da68cf2121a0",
         "type": "github"
       },
       "original": {
@@ -800,11 +800,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797735975,
-        "narHash": "sha256-i8LROrCNIbNBuNphDufC3wPWxdAa3ud53KDhVv7q1kQ=",
+        "lastModified": 1797915769,
+        "narHash": "sha256-FWY7Zzm7axOh/L7PHaW1IHqS8nlRPbiplZF7FT1Z6XI=",
         "owner": "bandithedoge",
         "repo": "nixpkgs-firefox-darwin",
-        "rev": "3a4798747794ded382856e5f0192f2375bbc3e93",
+        "rev": "be7282690d175200bb3f23ee6212cac5d34cfb52",
         "type": "github"
       },
       "original": {
@@ -1125,11 +1125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797026153,
-        "narHash": "sha256-IJMf2gvuum4u37on1E+Nr1SbkPOruWOufuARUoH9N3Y=",
+        "lastModified": 1797968384,
+        "narHash": "sha256-dPUxEeC900U8nobnlWQ95OLwo5hCtSQ41r/gY7VQM1U=",
         "ref": "refs/heads/main",
-        "rev": "525a6e1b40c947b31d2f06f472f74380654aa52a",
-        "revCount": 74,
+        "rev": "0b52c3b3b0e77a734f26e0a74df2d4d4bba867b2",
+        "revCount": 75,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
       },
