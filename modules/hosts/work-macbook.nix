@@ -28,7 +28,7 @@
         secretspec
         ssh
         docker
-        claude
+        agent
         misc-cli-util
         tmux
         tmt
@@ -74,11 +74,15 @@
         "loom"
       ];
 
-      home-manager.users.${config.mine.username}.mine.claude.extraMcpServers.grafana = {
-        command = "${pkgs.mcp-grafana}/bin/mcp-grafana";
-        env = {
-          GRAFANA_URL = "\${GRAFANA_URL}";
-          GRAFANA_SERVICE_ACCOUNT_TOKEN = "\${GRAFANA_SERVICE_ACCOUNT_TOKEN}";
+      home-manager.users.${config.mine.username}.mine.agent = {
+        claude.enable = true;
+        defaultProfile = "work";
+        profiles.work.mcpServers.grafana = {
+          command = "${pkgs.mcp-grafana}/bin/mcp-grafana";
+          env = {
+            GRAFANA_URL = "\${GRAFANA_URL}";
+            GRAFANA_SERVICE_ACCOUNT_TOKEN = "\${GRAFANA_SERVICE_ACCOUNT_TOKEN}";
+          };
         };
       };
     }

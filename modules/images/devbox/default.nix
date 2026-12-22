@@ -30,8 +30,10 @@ let
       ./_home.nix
       config.homeManager.modules.git
       config.homeManager.modules.neovim
-      config.homeManager.modules.claude
-      config.homeManager.modules.codex
+      config.homeManager.modules.agent
+      {
+        mine.agent.claude.enable = true;
+      }
     ];
   };
 

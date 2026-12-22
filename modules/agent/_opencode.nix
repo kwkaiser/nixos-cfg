@@ -1,0 +1,59 @@
+{
+  lib,
+  config,
+  ...
+}: let
+  cfg = config.mine.agent;
+  link = config.lib.file.mkOutOfStoreSymlink;
+  configHome = config.xdg.configHome;
+
+  toEnvSyntax = value:
+    builtins.replaceStrings ["\${"] ["{env:"] value;
+
+  toOpencode = server:
+    if server ? url
+    then
+      {
+        type = "remote";
+        inherit (server) url;
+      }
+      // lib.optionalAttrs (server ? headers) {headers = lib.mapAttrs (_: toEnvSyntax) server.headers;}
+      // lib.optionalAttrs (server ? oauth.clientId) {oauth.clientId = server.oauth.clientId;}
+    else
+      {
+        type = "local";
+        command = [server.command] ++ (server.args or []);
+      }
+      // lib.optionalAttrs (server ? env) {environment = lib.mapAttrs (_: toEnvSyntax) server.env;};
+
+  profileFiles = _: profile: let
+    dir = lib.removePrefix "${configHome}/" profile.opencode.configDir;
+  in {
+    "${dir}/opencode.json".text = builtins.toJSON (
+      {"$schema" = "https://opencode.ai/config.json";}
+      // config.programs.opencode.settings
+      // {
+        mcp = lib.mapAttrs (_: toOpencode) profile.mcpServers;
+        permission.bash = lib.genAttrs (map (c: "*${c}*") cfg.forbiddenCommands) (_: "deny");
+      }
+      // lib.optionalAttrs (profile.skills != {}) {
+        skills.paths = [profile.skillsDir];
+      }
+    );
+    "${dir}/AGENTS.md".source = link profile.contextFile;
+    "${dir}/themes".source = link "${configHome}/opencode/themes";
+  };
+in {
+  config = lib.mkIf cfg.opencode.enable {
+    assertions =
+      lib.mapAttrsToList (name: p: {
+        assertion = lib.hasPrefix "${configHome}/" p.opencode.configDir;
+        message = "mine.agent.profiles.${name}.opencode.configDir must be under ${configHome}.";
+      })
+      cfg.resolved;
+
+    programs.opencode.enable = true;
+
+    xdg.configFile = lib.mkMerge (lib.mapAttrsToList profileFiles cfg.resolved);
+  };
+}

@@ -244,11 +244,7 @@
       "gh-pr-cleanup"
     ];
   in {
-    home.file = lib.listToAttrs (map (name:
-      lib.nameValuePair ".claude/skills/${name}" {
-        source = "${inputs.lila-skills}/skills/${name}";
-      })
-    lilaSkills);
+    mine.agent.profiles.work.skills = lib.genAttrs lilaSkills (name: "${inputs.lila-skills}/skills/${name}");
 
     home.packages = with pkgs; [
       lila-auth-cli
@@ -289,9 +285,11 @@
       }
     '';
 
-    mine.claude.extraInstructions = builtins.readFile ./CLAUDE.md;
+    mine.agent.profiles.work.claude.configDir = ".claude";
 
-    mine.claude.extraMcpServers = {
+    mine.agent.profiles.work.instructions = builtins.readFile ./CLAUDE.md;
+
+    mine.agent.profiles.work.mcpServers = {
       sentry = {
         type = "http";
         url = "https://mcp.sentry.dev/mcp";

@@ -24,14 +24,7 @@
     }
   );
 
-  forbiddenCommands = [
-    "ssh-agent"
-    "ssh-add"
-    "keepassxc-cli"
-    "kpcli"
-  ];
-
-  forbiddenPattern = lib.concatStringsSep "|" forbiddenCommands;
+  forbiddenPattern = lib.concatStringsSep "|" config.mine.agent.forbiddenCommands;
 
   claudeSettings = {
     env = {
@@ -92,6 +85,8 @@
     };
   };
 
+  claudeDirs = lib.concatMapStringsSep " " (p: "\"$HOME\"/${lib.escapeShellArg p.claude.configDir}") (lib.attrValues config.mine.agent.resolved);
+
   claudeSettingsFile = pkgs.writeText "claude-settings.json" (builtins.toJSON claudeSettings);
 
   claude-settings-merge = pkgs.writeShellApplication {
@@ -100,11 +95,13 @@
     text = builtins.readFile ./settings-merge.sh;
   };
 in {
-  home.activation.claudeSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    $DRY_RUN_CMD mkdir -p $HOME/.claude $HOME/.claude-personal
-    for d in $HOME/.claude $HOME/.claude-personal; do
-      $DRY_RUN_CMD ${claude-settings-merge}/bin/claude-settings-merge \
-        "$d/settings.json" ${claudeSettingsFile}
-    done
-  '';
+  config = lib.mkIf config.mine.agent.claude.enable {
+    home.activation.claudeSettings = lib.hm.dag.entryAfter ["writeBoundary"] ''
+      for d in ${claudeDirs}; do
+        $DRY_RUN_CMD mkdir -p "$d"
+        $DRY_RUN_CMD ${claude-settings-merge}/bin/claude-settings-merge \
+          "$d/settings.json" ${claudeSettingsFile}
+      done
+    '';
+  };
 }
