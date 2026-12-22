@@ -11,9 +11,7 @@
         git
         nix-settings
         stylix
-
         anki
-        eilmeldung
         aero
         macos-minimal
         macos-no-autostart
@@ -32,7 +30,6 @@
         notes
         messaging
         ssh
-        virt
         docker
         work
         agent
@@ -41,24 +38,17 @@
         tmt
         mc
         homelab-hosts-file
-        gh-dash
         rust
         golang
         tailscale
         flyio
         firebase
         openbooks
-        typst
         wireguard
         sikarugir
-        borgmatic
         spotlight
-        handy
         herdr
         herdr-app
-        harbor
-        linear
-        timewarrior
         python
       ];
 
