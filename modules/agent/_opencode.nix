@@ -66,7 +66,10 @@ in {
     programs.opencode = {
       enable = true;
       mutableSettings = true;
-      settings.websearch.provider = "exa";
+      settings = {
+        websearch.provider = "exa";
+        providers.openrouter.body.provider.zdr = true;
+      };
       tui = lib.mkForce {};
       cli = {
         theme = lib.mkIf (config.programs.opencode.themes ? stylix) {name = "stylix";};
