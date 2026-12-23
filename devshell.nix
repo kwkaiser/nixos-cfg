@@ -5,7 +5,6 @@ pkgs.mkShell {
   # gitignored .env file (already loaded by .envrc), not from here.
   packages = [
     pkgs.nodejs_22
-    pkgs.opentofu
     inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.flyctl
     pkgs.skopeo
   ];
