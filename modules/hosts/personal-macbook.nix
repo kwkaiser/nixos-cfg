@@ -24,6 +24,7 @@
         zsh
         keepass
         secretspec
+        tofu
         syncthing
         cursor
         steam
