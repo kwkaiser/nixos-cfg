@@ -94,6 +94,8 @@
     opencode = ''
       export OPENCODE_CONFIG_DIR="$opencode_config_dir"
       export OPENCODE_DB="$opencode_db"
+      session_flag=()
+      [ -z "$session" ] || session_flag=(--session "$session")
       ${lib.optionalString (opencodeCliLayer != null) ''
         OPENCODE_CLI_CONFIG_CONTENT="$(cat ${opencodeCliLayer})"
         export OPENCODE_CLI_CONFIG_CONTENT
@@ -107,7 +109,7 @@
         export OPENCODE_CONFIG_CONTENT
       fi
       [ -z "$effort" ] || echo "agent: opencode does not support --effort, ignoring '$effort'" >&2
-      flags=(--standalone --auto)
+      flags=(--standalone --auto "''${session_flag[@]}")
       if [ $# -gt 0 ]; then
         flags+=(--prompt "$1")
         shift
@@ -127,7 +129,7 @@
     excludeShellChecks = ["SC1090" "SC2329"];
     text = ''
       usage() {
-        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [--model <model>] [--effort <effort>] [args...]" >&2
+        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [--model <model>] [--effort <effort>] [--session <id>] [args...]" >&2
         exit 1
       }
 
@@ -145,8 +147,14 @@
       harness=""
       model=""
       effort=""
+      session=""
       while [ $# -gt 0 ]; do
         case "$1" in
+          -s | --session)
+            [ $# -ge 2 ] || usage
+            session="$2"
+            shift 2
+            ;;
           -m | --model)
             [ $# -ge 2 ] || usage
             model="$2"
