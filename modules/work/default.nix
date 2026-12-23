@@ -290,6 +290,16 @@
     mine.agent.profiles.work.instructions = builtins.readFile ./CLAUDE.md;
 
     mine.agent.profiles.work.mcpServers = {
+      notion = {
+        type = "http";
+        url = "https://mcp.notion.com/mcp";
+      };
+
+      jira = {
+        type = "http";
+        url = "https://mcp.atlassian.com/v2/mcp";
+      };
+
       sentry = {
         type = "http";
         url = "https://mcp.sentry.dev/mcp";

@@ -33,7 +33,7 @@
       {"$schema" = "https://opencode.ai/config.json";}
       // config.programs.opencode.settings
       // {
-        mcp = lib.mapAttrs (_: toOpencode) profile.mcpServers;
+        mcp = lib.mapAttrs (_: toOpencode) profile.mcpServersFor.opencode;
         permission.bash = lib.genAttrs (map (c: "*${c}*") cfg.forbiddenCommands) (_: "deny");
       }
       // lib.optionalAttrs (profile.skills != {}) {
@@ -55,14 +55,21 @@ in {
     programs.opencode = {
       enable = true;
       mutableSettings = true;
+      settings.websearch = false;
       tui = lib.mkForce {};
       cli = {
         theme = lib.mkIf (config.programs.opencode.themes ? stylix) {name = "stylix";};
-        session.sidebar = "hide";
+        session = {
+          sidebar = "hide";
+          tps = false;
+        };
         plugins = [
           {
             package = "@leohenon/opencode-vim-plugin@0.2.1";
-            options.enabled = true;
+            options = {
+              enabled = true;
+              vim_enter_submit = true;
+            };
           }
         ];
       };

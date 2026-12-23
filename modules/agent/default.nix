@@ -26,7 +26,8 @@ in
           description = ''
             MCP servers in Claude Code's `mcpServers` shape (`command`/`args`/`env`,
             or `type`/`url`/`headers`, with `''${VAR}` env references), translated
-            for other harnesses.
+            for other harnesses. An optional `harnesses` list limits a server to those
+            harnesses; without it, every harness gets the server.
           '';
         };
 
@@ -76,13 +77,20 @@ in
           };
       });
 
-      resolve = name: profile:
+      serversFor = servers: harness:
+        lib.mapAttrs (_: s: removeAttrs s ["harnesses"])
+        (lib.filterAttrs (_: s: lib.elem harness (s.harnesses or harnesses)) servers);
+
+      resolve = name: profile: let
+        mcpServers = cfg.common.mcpServers // profile.mcpServers;
+      in
         profile
         // {
           instructions =
             cfg.common.instructions
             + lib.optionalString (profile.instructions != "") "\n${profile.instructions}";
-          mcpServers = cfg.common.mcpServers // profile.mcpServers;
+          inherit mcpServers;
+          mcpServersFor = lib.genAttrs harnesses (serversFor mcpServers);
           skills = cfg.common.skills // profile.skills;
           contextFile = "${cfg.contextDir}/${name}/AGENTS.md";
           skillsDir = "${cfg.contextDir}/${name}/skills";
@@ -165,7 +173,7 @@ in
           type = lib.types.attrsOf lib.types.anything;
           readOnly = true;
           default = lib.mapAttrs resolve cfg.profiles;
-          description = "Each profile merged over `common`, plus where its context doc and skills are linked.";
+          description = "Each profile merged over `common`, plus its MCP servers per harness and where its context doc and skills are linked.";
         };
       };
 
@@ -192,6 +200,13 @@ in
               }
             ])
             cfg.dirs)
+          ++ lib.concatLists (lib.mapAttrsToList (name: p:
+            lib.mapAttrsToList (server: s: {
+              assertion = lib.all (h: lib.elem h harnesses) (s.harnesses or []);
+              message = "mine.agent.profiles.${name}.mcpServers.${server}.harnesses must only name ${lib.concatStringsSep ", " harnesses}.";
+            })
+            p.mcpServers)
+          cfg.resolved)
           ++ lib.mapAttrsToList (name: p: {
             assertion = p.harness == null || lib.elem p.harness enabledHarnesses;
             message = "mine.agent.profiles.${name}.harness (${toString p.harness}) is not enabled.";

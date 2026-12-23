@@ -36,10 +36,7 @@
         misc-cli-util
         tmux
         tmt
-        mc
         homelab-hosts-file
-        rust
-        golang
         tailscale
         flyio
         firebase
