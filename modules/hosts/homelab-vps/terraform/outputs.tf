@@ -14,3 +14,8 @@ output "nix_volume_device" {
   description = "Stable device path for the /nix volume, for use in disks.nix's LVM PV definition."
   value       = "/dev/disk/by-id/scsi-0HC_Volume_${hcloud_volume.nix.id}"
 }
+
+output "bulk_volume_device" {
+  description = "Stable device path for the /bulk-pool volume, for use in disks.nix."
+  value       = "/dev/disk/by-id/scsi-0HC_Volume_${hcloud_volume.bulk.id}"
+}

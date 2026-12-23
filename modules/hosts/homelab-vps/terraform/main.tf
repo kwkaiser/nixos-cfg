@@ -93,3 +93,16 @@ resource "hcloud_volume_attachment" "nix" {
   server_id = hcloud_server.homelab_vps.id
   automount = false
 }
+
+resource "hcloud_volume" "bulk" {
+  name     = "${var.label}-bulk"
+  size     = var.bulk_volume_size
+  location = var.location
+  format   = null
+}
+
+resource "hcloud_volume_attachment" "bulk" {
+  volume_id = hcloud_volume.bulk.id
+  server_id = hcloud_server.homelab_vps.id
+  automount = false
+}
