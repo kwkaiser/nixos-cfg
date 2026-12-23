@@ -45,6 +45,21 @@
 
   profileEnvKeys = lib.unique (lib.concatMap (p: lib.attrNames p.env) (lib.attrValues cfg.resolved));
 
+  mcpJq = ''
+    def expand:
+      gsub("\\$\\{(?<name>[A-Za-z_][A-Za-z0-9_]*)(?::-(?<default>[^}]*))?\\}";
+        if .default == null or env[.name] != null then "{env:\(.name)}" else .default end);
+    def server:
+      if has("url")
+      then {type: "remote", url: (.url | expand)}
+           + (if has("headers") then {headers: (.headers | map_values(expand))} else {} end)
+           + (if .oauth.clientId then {oauth: {clientId: .oauth.clientId}} else {} end)
+      else {type: "local", command: ([.command] + (.args // []) | map(expand))}
+           + (if has("env") then {environment: (.env | map_values(expand))} else {} end)
+      end;
+    $base | .mcp.servers = ((.mcp.servers // {}) + ($mcp[0].mcpServers // {} | map_values(server)))
+  '';
+
   launchers = {
     claude = ''
       claude_state
@@ -85,6 +100,10 @@
       ''}
       if [ -n "$model" ]; then
         OPENCODE_CONFIG_CONTENT="$(${pkgs.jq}/bin/jq -cn --arg m "$model" --argjson base "''${OPENCODE_CONFIG_CONTENT:-{\}}" '$base + {model: $m}')"
+        export OPENCODE_CONFIG_CONTENT
+      fi
+      if [ -f .mcp.json ]; then
+        OPENCODE_CONFIG_CONTENT="$(${pkgs.jq}/bin/jq -cn --argjson base "''${OPENCODE_CONFIG_CONTENT:-{\}}" --slurpfile mcp .mcp.json '${mcpJq}')"
         export OPENCODE_CONFIG_CONTENT
       fi
       [ -z "$effort" ] || echo "agent: opencode does not support --effort, ignoring '$effort'" >&2
