@@ -57,6 +57,12 @@
       mine.nfs.openFirewall = false;
 
       zramSwap.enable = true;
+
+      services.journald.settings.Journal = {
+        SystemMaxUse = "512M";
+        SystemKeepFree = "2G";
+        MaxRetentionSec = "7day";
+      };
     };
 
   flake.nixosConfigurations.homelab-vps = mkNixosSystem config.flake.nixosModules.homelab-vps;
