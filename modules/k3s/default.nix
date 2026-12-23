@@ -24,7 +24,32 @@
         "--disable=traefik"
         "--disable=servicelb"
       ];
+
+      extraKubeletConfig = {
+        imageGCHighThresholdPercent = 75;
+        imageGCLowThresholdPercent = 65;
+        evictionHard = {
+          "nodefs.available" = "10%";
+          "imagefs.available" = "10%";
+        };
+      };
     };
+
+    systemd.services.k3s.postStart = ''
+      dataDir=/var/lib/rancher/k3s/data
+      keepCurrent="$(${pkgs.coreutils}/bin/basename "$(${pkgs.coreutils}/bin/readlink -f "$dataDir/current" 2>/dev/null || true)")"
+      keepPrevious="$(${pkgs.coreutils}/bin/basename "$(${pkgs.coreutils}/bin/readlink -f "$dataDir/previous" 2>/dev/null || true)")"
+      for dir in "$dataDir"/*; do
+        [ -d "$dir" ] || continue
+        name="''${dir##*/}"
+        case "$name" in
+          cni|current|previous) continue ;;
+        esac
+        if [ "$name" != "$keepCurrent" ] && [ "$name" != "$keepPrevious" ]; then
+          ${pkgs.coreutils}/bin/rm -rf -- "$dir"
+        fi
+      done
+    '';
 
     # Netfilter modules required for k3s with nftables kube-proxy mode
     boot.kernelModules = [
