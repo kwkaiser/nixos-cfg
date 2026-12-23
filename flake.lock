@@ -1125,11 +1125,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797968384,
-        "narHash": "sha256-dPUxEeC900U8nobnlWQ95OLwo5hCtSQ41r/gY7VQM1U=",
+        "lastModified": 1797988815,
+        "narHash": "sha256-KHF3SyFLA8TqUqH0u42gxIeDAPlTrJ7EXwFbfNOSPe8=",
         "ref": "refs/heads/main",
-        "rev": "0b52c3b3b0e77a734f26e0a74df2d4d4bba867b2",
-        "revCount": 75,
+        "rev": "ce520e5a49144b47170364f390213ae30f5fda1f",
+        "revCount": 77,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
       },
