@@ -26,6 +26,16 @@
       }
       // lib.optionalAttrs (server ? env) {environment = lib.mapAttrs (_: toEnvSyntax) server.env;};
 
+  skillDescription = source: let
+    line = lib.findFirst (lib.hasPrefix "description: ") "description: " (lib.splitString "\n" (builtins.readFile "${source}/SKILL.md"));
+  in
+    lib.removePrefix "description: " line;
+
+  skillCommand = name: source: {
+    description = skillDescription source;
+    template = "Load the `${name}` skill and follow it.\n\n$ARGUMENTS";
+  };
+
   profileFiles = _: profile: let
     dir = lib.removePrefix "${configHome}/" profile.opencode.configDir;
   in {
@@ -37,7 +47,8 @@
         permission.bash = lib.genAttrs (map (c: "*${c}*") cfg.forbiddenCommands) (_: "deny");
       }
       // lib.optionalAttrs (profile.skills != {}) {
-        skills.paths = [profile.skillsDir];
+        skills = [profile.skillsDir];
+        commands = lib.mapAttrs skillCommand profile.skills;
       }
     );
     "${dir}/AGENTS.md".source = link profile.contextFile;
@@ -55,7 +66,7 @@ in {
     programs.opencode = {
       enable = true;
       mutableSettings = true;
-      settings.websearch = false;
+      settings.websearch.provider = "exa";
       tui = lib.mkForce {};
       cli = {
         theme = lib.mkIf (config.programs.opencode.themes ? stylix) {name = "stylix";};

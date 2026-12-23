@@ -49,7 +49,7 @@ in {
       searxng = {
         command = lib.getExe pkgs.mcp-searxng;
         env.SEARXNG_URL = "https://search.kwkaiser.io";
-        harnesses = ["opencode"];
+        harnesses = [];
       };
     };
 
