@@ -123,16 +123,16 @@ Keep it dense. Summarize findings instead of pasting raw command output or large
 
 ## 3. Create the task
 
-Pass the brief on stdin with a quoted heredoc so nothing in it is expanded. `--agent` picks the harness and `--agent-args` is appended to the agent's command (`agent --harness <harness>`); leave `--effort` out of it when you are not passing one:
+Pass the brief on stdin with a quoted heredoc so nothing in it is expanded. `--agent-args` is appended to the host's `agent` command, so it carries the harness, model and effort; leave `--effort` out of it when you are not passing one:
 
 ```sh
-tmt new -d --agent <harness> --agent-args '--model <model> --effort <effort>' \
+tmt new -d --agent-args '--harness <harness> --model <model> --effort <effort>' \
   --prompt-file - <base> <topic> <repo>... <<'BRIEF'
 <brief>
 BRIEF
 ```
 
-`-d` keeps the user's terminal where it is. tmt appends the brief as the command's last argument, so the new agent starts with the brief as its first message; the brief is also recorded under `## Initial prompt` in the task's context file (`CLAUDE.md` for claude, `AGENTS.md` for opencode). The model applies only to this task: tasks started later from inside it pick their own.
+`-d` keeps the user's terminal where it is. tmt appends the brief as the command's last argument, so the new agent starts with the brief as its first message; the brief is also recorded under `## Initial prompt` in the task's `AGENTS.md`. The model applies only to this task: tasks started later from inside it pick their own.
 
 Then confirm it started:
 
