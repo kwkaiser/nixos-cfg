@@ -36,8 +36,12 @@ if [ -z "$subcommand" ]; then
   exec "$REAL_TOFU" "$@"
 fi
 
+always_push=0
 case "$subcommand" in
-  plan|apply|destroy|import|refresh|state|taint|untaint|output|show|console)
+  plan|apply)
+    always_push=1
+    ;;
+  destroy|import|refresh|state|taint|untaint|output|show|console)
     ;;
   *)
     exec "$REAL_TOFU" "$@"
@@ -90,7 +94,7 @@ if [ -f "$state_file" ]; then
 fi
 
 push_rc=0
-if [ -n "$after" ] && [ "$after" != "$before" ]; then
+if [ -f "$state_file" ] && { [ "$always_push" = "1" ] || [ "$after" != "$before" ]; }; then
   tofu-state push --root "$dir" || push_rc=$?
   if [ "$push_rc" -ne 0 ]; then
     printf 'tofu: failed to save state to KeePassXC; local state kept at %s\n' "$state_file" >&2
