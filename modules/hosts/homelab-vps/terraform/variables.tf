@@ -48,3 +48,14 @@ variable "nix_volume_size" {
   type        = number
   default     = 50
 }
+
+variable "bulk_volume_size" {
+  description = "Size in GB of the dedicated bulk-data volume (for the /bulk-pool NFS export). Grow-only in Hetzner's API; 10-10TB in 1GB steps."
+  type        = number
+  default     = 100
+
+  validation {
+    condition     = var.bulk_volume_size >= 10 && var.bulk_volume_size <= 10240 && floor(var.bulk_volume_size) == var.bulk_volume_size
+    error_message = "bulk_volume_size must be an integer between 10 and 10240."
+  }
+}
