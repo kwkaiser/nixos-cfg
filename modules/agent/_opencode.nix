@@ -55,6 +55,8 @@
     "${dir}/themes".source = link "${configHome}/opencode/themes";
   };
 in {
+  options.mine.agent.opencode.enable = lib.mkEnableOption "opencode";
+
   config = lib.mkIf cfg.opencode.enable {
     assertions =
       lib.mapAttrsToList (name: p: {
