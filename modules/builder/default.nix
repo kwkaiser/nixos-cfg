@@ -35,6 +35,9 @@
       boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
       nix.gc.options = lib.mkForce "--delete-older-than 1d";
+      nix.gc.dates = ["01:15"];
+      nix.optimise.dates = ["01:45"];
+      nix.optimise.randomizedDelaySec = "0";
 
       nix.daemonCPUSchedPolicy = "idle";
       nix.daemonIOSchedClass = "idle";
