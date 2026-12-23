@@ -39,6 +39,24 @@
           };
         };
       };
+
+      bulk = {
+        type = "disk";
+        device = "/dev/disk/by-id/scsi-0HC_Volume_107988023";
+        content = {
+          type = "gpt";
+          partitions = {
+            primary = {
+              size = "100%";
+              content = {
+                type = "filesystem";
+                format = "ext4";
+                mountpoint = "/bulk-pool";
+              };
+            };
+          };
+        };
+      };
     };
 
     lvm_vg = {
