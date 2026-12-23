@@ -8,7 +8,6 @@ in {
   config = lib.mkIf (cfg.enabledHarnesses != []) {
     mine.agent.common.instructions = builtins.readFile ./AGENTS.md;
 
-    mine.agent.common.skills.handoff = ./skills/handoff;
     mine.agent.common.skills.wrapup = ./skills/wrapup;
 
     mine.agent.profiles.personal = {};
