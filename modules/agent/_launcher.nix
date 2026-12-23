@@ -49,7 +49,10 @@
     claude = ''
       claude_state
       export CLAUDE_CODE_CERT_STORE="''${CLAUDE_CODE_CERT_STORE:-bundled}"
-      exec ${pkgs.claude-code}/bin/claude --dangerously-skip-permissions "$@"
+      flags=(--dangerously-skip-permissions)
+      [ -z "$model" ] || flags+=(--model "$model")
+      [ -z "$effort" ] || flags+=(--effort "$effort")
+      exec ${pkgs.claude-code}/bin/claude "''${flags[@]}" "$@"
     '';
 
     opencode = ''
@@ -59,6 +62,11 @@
         OPENCODE_CLI_CONFIG_CONTENT="$(cat ${opencodeCliLayer})"
         export OPENCODE_CLI_CONFIG_CONTENT
       ''}
+      if [ -n "$model" ]; then
+        OPENCODE_CONFIG_CONTENT="$(${pkgs.jq}/bin/jq -cn --arg m "$model" --argjson base "''${OPENCODE_CONFIG_CONTENT:-{\}}" '$base + {model: $m}')"
+        export OPENCODE_CONFIG_CONTENT
+      fi
+      [ -z "$effort" ] || echo "agent: opencode does not support --effort, ignoring '$effort'" >&2
       flags=(--standalone --auto)
       if [ $# -gt 0 ]; then
         flags+=(--prompt "$1")
@@ -79,7 +87,7 @@
     excludeShellChecks = ["SC1090" "SC2329"];
     text = ''
       usage() {
-        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [args...]" >&2
+        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [--model <model>] [--effort <effort>] [args...]" >&2
         exit 1
       }
 
@@ -95,8 +103,20 @@
 
       profile=""
       harness=""
+      model=""
+      effort=""
       while [ $# -gt 0 ]; do
         case "$1" in
+          -m | --model)
+            [ $# -ge 2 ] || usage
+            model="$2"
+            shift 2
+            ;;
+          -e | --effort)
+            [ $# -ge 2 ] || usage
+            effort="$2"
+            shift 2
+            ;;
           -p | --profile)
             [ $# -ge 2 ] || usage
             profile="$2"
@@ -153,11 +173,13 @@
     _arguments -s \
       '(-p --profile)'{-p,--profile}'[profile to launch under]:profile:(${lib.concatStringsSep " " (lib.attrNames cfg.profiles)})' \
       '(-H --harness)'{-H,--harness}'[harness to launch]:harness:(${lib.concatStringsSep " " cfg.enabledHarnesses})' \
+      '(-m --model)'{-m,--model}'[model to start with]:model:' \
+      '(-e --effort)'{-e,--effort}'[reasoning effort]:effort:(low medium high xhigh max)' \
       '(- *)'{-h,--help}'[show usage]' \
       '*::args:_files'
   '';
 
-  tmtHarnesses = ["claude"];
+  tmtHarnesses = ["claude" "opencode"];
 in {
   config = lib.mkIf (cfg.enabledHarnesses != []) (lib.mkMerge [
     {home.packages = [agent agentCompletion];}
