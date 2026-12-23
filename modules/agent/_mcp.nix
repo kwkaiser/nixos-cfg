@@ -46,13 +46,10 @@ in {
       mermaid = {
         command = "${claude-mermaid}/bin/claude-mermaid";
       };
-      notion = {
-        type = "http";
-        url = "https://mcp.notion.com/mcp";
-      };
-      jira = {
-        type = "http";
-        url = "https://mcp.atlassian.com/v2/mcp";
+      searxng = {
+        command = lib.getExe pkgs.mcp-searxng;
+        env.SEARXNG_URL = "https://search.kwkaiser.io";
+        harnesses = ["opencode"];
       };
     };
 
