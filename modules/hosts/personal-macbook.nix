@@ -72,6 +72,7 @@
         mine.agent = {
           claude.enable = true;
           opencode.enable = true;
+          defaultHarness = "opencode";
         };
       };
     }
