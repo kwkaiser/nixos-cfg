@@ -40,7 +40,7 @@
     {
       options.mine.kernelReboot.onCalendar = lib.mkOption {
         type = lib.types.str;
-        default = "Sun 02:00";
+        default = "Sun 01:30";
         description = "systemd OnCalendar expression for the window in which a reboot is allowed if the deployed kernel differs from the booted one.";
       };
 
