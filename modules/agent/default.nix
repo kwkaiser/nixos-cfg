@@ -1,5 +1,6 @@
 {lib, ...}: let
   inherit (import ../../dendritic-lib.nix {inherit lib;}) mkHmFeature;
+  harnesses = import ./_harnesses.nix;
 in
   mkHmFeature "agent" (
     {
@@ -8,7 +9,6 @@ in
       ...
     }: let
       cfg = config.mine.agent;
-      harnesses = ["claude" "opencode"];
       enabledHarnesses = lib.filter (h: cfg.${h}.enable) harnesses;
       harnessType = lib.types.enum harnesses;
       serverType = lib.types.attrsOf (lib.types.attrsOf lib.types.anything);
@@ -97,16 +97,16 @@ in
         };
     in {
       imports = [
-        ./_mcp.nix
-        ./_launcher.nix
+        ./_assertions.nix
         ./_claude
+        ./_context.nix
+        ./_defaults.nix
+        ./_launcher.nix
+        ./_mcp.nix
         ./_opencode.nix
       ];
 
       options.mine.agent = {
-        claude.enable = lib.mkEnableOption "Claude Code";
-        opencode.enable = lib.mkEnableOption "opencode";
-
         enabledHarnesses = lib.mkOption {
           type = lib.types.listOf harnessType;
           readOnly = true;
@@ -162,79 +162,12 @@ in
           description = "Commands every harness refuses to run, even when permissionless.";
         };
 
-        contextDir = lib.mkOption {
-          type = lib.types.str;
-          default = "${config.xdg.configHome}/agents";
-          readOnly = true;
-          description = "Directory holding each profile's canonical context doc and skills.";
-        };
-
         resolved = lib.mkOption {
           type = lib.types.attrsOf lib.types.anything;
           readOnly = true;
           default = lib.mapAttrs resolve cfg.profiles;
           description = "Each profile merged over `common`, plus its MCP servers per harness and where its context doc and skills are linked.";
         };
-      };
-
-      config = lib.mkIf (enabledHarnesses != []) {
-        assertions =
-          [
-            {
-              assertion = cfg.defaultHarness == null || lib.elem cfg.defaultHarness enabledHarnesses;
-              message = "mine.agent.defaultHarness (${toString cfg.defaultHarness}) must be an enabled harness.";
-            }
-            {
-              assertion = cfg.profiles ? ${cfg.defaultProfile};
-              message = "mine.agent.defaultProfile (${cfg.defaultProfile}) is not a defined profile.";
-            }
-          ]
-          ++ lib.concatLists (lib.mapAttrsToList (dir: d: [
-              {
-                assertion = d.profile == null || cfg.profiles ? ${d.profile};
-                message = "mine.agent.dirs.\"${dir}\" uses profile ${toString d.profile}, which is not defined.";
-              }
-              {
-                assertion = d.harness == null || lib.elem d.harness enabledHarnesses;
-                message = "mine.agent.dirs.\"${dir}\" uses ${toString d.harness}, which is not enabled.";
-              }
-            ])
-            cfg.dirs)
-          ++ lib.concatLists (lib.mapAttrsToList (name: p:
-            lib.mapAttrsToList (server: s: {
-              assertion = lib.all (h: lib.elem h harnesses) (s.harnesses or []);
-              message = "mine.agent.profiles.${name}.mcpServers.${server}.harnesses must only name ${lib.concatStringsSep ", " harnesses}.";
-            })
-            p.mcpServers)
-          cfg.resolved)
-          ++ lib.mapAttrsToList (name: p: {
-            assertion = p.harness == null || lib.elem p.harness enabledHarnesses;
-            message = "mine.agent.profiles.${name}.harness (${toString p.harness}) is not enabled.";
-          })
-          cfg.profiles;
-
-        mine.agent.common.instructions = builtins.readFile ./AGENTS.md;
-
-        mine.agent.common.skills.handoff = ./skills/handoff;
-        mine.agent.common.skills.wrapup = ./skills/wrapup;
-
-        mine.agent.profiles.personal = {};
-
-        mine.agent.forbiddenCommands = [
-          "ssh-agent"
-          "ssh-add"
-          "keepassxc-cli"
-          "kpcli"
-        ];
-
-        xdg.configFile = lib.mkMerge (lib.mapAttrsToList (name: profile:
-          {
-            "agents/${name}/AGENTS.md".text = profile.instructions;
-          }
-          // lib.mapAttrs' (skill: source:
-            lib.nameValuePair "agents/${name}/skills/${skill}" {inherit source;})
-          profile.skills)
-        cfg.resolved);
       };
     }
   )

@@ -17,6 +17,8 @@
       lib.nameValuePair "${dir}/skills/${skill}" {source = link "${profile.skillsDir}/${skill}";})
     profile.skills;
 in {
+  options.mine.agent.claude.enable = lib.mkEnableOption "Claude Code";
+
   imports = [
     ./_settings.nix
     ./_keybindings.nix
