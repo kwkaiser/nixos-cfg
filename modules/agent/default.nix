@@ -1,9 +1,6 @@
-{lib, ...}: let
-  inherit (import ../../dendritic-lib.nix {inherit lib;}) mkHmFeature;
+{lib, mkModuleOption, ...}: let
   harnesses = import ./_harnesses.nix;
-in
-  mkHmFeature "agent" (
-    {
+  hmModule = {
       lib,
       config,
       ...
@@ -169,5 +166,22 @@ in
           description = "Each profile merged over `common`, plus its MCP servers per harness and where its context doc and skills are linked.";
         };
       };
-    }
-  )
+    };
+in {
+  options.nixos.modules.agent = mkModuleOption {};
+  options.darwin.modules.agent = mkModuleOption {};
+  options.homeManager.modules.agent = mkModuleOption {};
+
+  config.homeManager.modules.agent = hmModule;
+
+  config.nixos.modules.agent = {config, ...}: {
+    home-manager.users.${config.mine.username}.imports = [hmModule];
+  };
+
+  config.darwin.modules.agent = {config, ...}: {
+    home-manager.users.${config.mine.username}.imports = [hmModule];
+    homebrew.casks = lib.mkIf config.home-manager.users.${config.mine.username}.mine.agent.opencode.enable [
+      "opencode-desktop"
+    ];
+  };
+}

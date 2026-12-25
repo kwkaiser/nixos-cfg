@@ -67,7 +67,7 @@ in {
       })
       cfg.resolved;
 
-    home.packages = [pkgs.opencode-desktop];
+    home.packages = lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) [pkgs.opencode-desktop];
 
     programs.opencode = {
       enable = true;
