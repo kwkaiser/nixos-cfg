@@ -1,9 +1,9 @@
 ---
+name: test-vm
 description: Build and run a NixOS VM for a given host to interactively test config changes
-argument-hint: <hostname>
 ---
 
-Build and run a NixOS VM for `$ARGUMENTS` (e.g. `desktop`), then help the user verify behavior over SSH.
+Build and run a NixOS VM for the requested host (e.g. `desktop`), then help the user verify behavior over SSH. Use that hostname in place of `<hostname>` below.
 
 ## How this repo's VM testing works
 
@@ -65,9 +65,9 @@ pkill -f "qemu.*<hostname>"
 ## Running a test
 
 1. If no `vm.nix` exists for the host, create one following the pattern above and `git add` it.
-2. Build: `nix build .#nixosConfigurations.$ARGUMENTS.config.system.build.vm`
-3. Run in background: `./result/bin/run-$ARGUMENTS-vm &`
+2. Build: `nix build .#nixosConfigurations.<hostname>.config.system.build.vm`
+3. Run in background: `./result/bin/run-<hostname>-vm &`
 4. Tell the user to interact with the VM window (e.g. log in via tuigreet).
 5. SSH in to verify the behavior once the user confirms they've completed the UI step.
-6. Kill with `pkill -f "qemu.*$ARGUMENTS"` when done.
+6. Kill with `pkill -f "qemu.*<hostname>"` when done.
 

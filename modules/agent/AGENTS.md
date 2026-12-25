@@ -83,7 +83,7 @@ Other rules:
 - When describing branch changes for pull requests, use a maximum of 3 bullet points to describe changes. Each bullet should be less than 100 characters
 - Reference other pull requests this pull request may have up / downstream for stacked PRs / base branches
 - Never include description of "verification steps" that are duplicative with basic CI. Only include description of verification steps if we did something separate from what CI is doing.
-- NEVER include "Generated with claude code"
+- NEVER include an AI attribution footer (e.g. "Generated with Claude Code")
 - Do not include any other sections unless explicitly asked 
 
 ## Pull request comments & feedback

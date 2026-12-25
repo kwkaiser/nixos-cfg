@@ -24,7 +24,7 @@ in
           type = serverType;
           default = {};
           description = ''
-            MCP servers in Claude Code's `mcpServers` shape (`command`/`args`/`env`,
+            MCP servers in the `mcpServers` shape (`command`/`args`/`env`,
             or `type`/`url`/`headers`, with `''${VAR}` env references), translated
             for other harnesses. An optional `harnesses` list limits a server to those
             harnesses; without it, every harness gets the server.
