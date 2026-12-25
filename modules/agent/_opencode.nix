@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }: let
   cfg = config.mine.agent;
@@ -65,6 +66,8 @@ in {
         message = "mine.agent.profiles.${name}.opencode.configDir must be under ${configHome}.";
       })
       cfg.resolved;
+
+    home.packages = [pkgs.opencode-desktop];
 
     programs.opencode = {
       enable = true;

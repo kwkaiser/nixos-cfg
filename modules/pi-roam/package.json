@@ -1,7 +1,0 @@
-{
-  "name": "pi-roam-install",
-  "private": true,
-  "dependencies": {
-    "@earendil-works/pi-roam": "1.12.0"
-  }
-}

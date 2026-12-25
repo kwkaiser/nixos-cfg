@@ -46,7 +46,6 @@
         sikarugir
         spotlight
         herdr
-        herdr-app
         python
       ];
 
