@@ -287,7 +287,7 @@
 
     mine.agent.profiles.work.claude.configDir = ".claude";
 
-    mine.agent.profiles.work.instructions = builtins.readFile ./CLAUDE.md;
+    mine.agent.profiles.work.instructions = builtins.readFile ./AGENTS.md;
 
     mine.agent.profiles.work.mcpServers = {
       notion = {
