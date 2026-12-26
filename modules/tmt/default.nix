@@ -7,6 +7,9 @@ mkHmFeature "tmt" (
   {
     imports = [ inputs.tmt-go.homeModules.default ];
 
-    programs.tmt.enable = true;
+    programs.tmt = {
+      enable = true;
+      environment.TMT_CLONE = "node_modules target .env .env.local .env.mcp";
+    };
   }
 )
