@@ -746,6 +746,22 @@
         "type": "github"
       }
     },
+    "nixpkgs-darwin-cached-2": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      }
+    },
     "nixpkgs-darwin-stable": {
       "locked": {
         "lastModified": 1782847189,
@@ -918,6 +934,7 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-darwin-cached": "nixpkgs-darwin-cached",
+        "nixpkgs-darwin-cached-2": "nixpkgs-darwin-cached-2",
         "nixpkgs-darwin-stable": "nixpkgs-darwin-stable",
         "nixpkgs-firefox-darwin": "nixpkgs-firefox-darwin",
         "nvf": "nvf",

@@ -32,7 +32,7 @@ in {
       claude-code
       inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.ccusage
       claude-monitor
-      nodejs
+      nodejs_24
     ];
 
     home.file = lib.mkMerge (lib.mapAttrsToList profileFiles config.mine.agent.resolved);

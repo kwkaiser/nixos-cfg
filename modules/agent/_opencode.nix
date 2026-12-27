@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  inputs,
   ...
 }: let
   cfg = config.mine.agent;
@@ -71,6 +72,9 @@ in {
 
     programs.opencode = {
       enable = true;
+      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+        inputs.nixpkgs-darwin-cached-2.legacyPackages.${pkgs.stdenv.hostPlatform.system}.opencode
+      );
       mutableSettings = true;
       settings = {
         websearch.provider = "exa";

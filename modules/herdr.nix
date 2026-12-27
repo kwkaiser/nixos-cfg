@@ -3,7 +3,7 @@ let
   inherit (import ../dendritic-lib.nix { inherit lib; }) mkHmFeature;
 in
 mkHmFeature "herdr" (
-  { config, pkgs, lib, ... }:
+  { config, pkgs, lib, inputs, ... }:
   let
     herdr = lib.getExe config.programs.herdr.package;
 
@@ -203,6 +203,9 @@ mkHmFeature "herdr" (
 
     programs.herdr = {
       enable = true;
+      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (
+        inputs.nixpkgs-darwin-cached-2.legacyPackages.${pkgs.stdenv.hostPlatform.system}.herdr
+      );
       settings = {
         onboarding = false;
         ui = {

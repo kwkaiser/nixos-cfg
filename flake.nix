@@ -14,6 +14,8 @@
 
     nixpkgs-darwin-cached.url = "github:nixos/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
 
+    nixpkgs-darwin-cached-2.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+
     # Firefox has no cached aarch64-darwin build in nixpkgs right now (Hydra's
     # darwin firefox job has been failing since 2026-06-22), so use official
     # .dmg builds repackaged as a nix derivation instead of building from source.

@@ -14,7 +14,11 @@ in
       syncDir = "${config.xdg.stateHome}/anki-sync";
       usernameFile = "${syncDir}/username";
       keyFile = "${syncDir}/key";
-      ankiPython = pkgs.anki.python;
+      ankiPkg =
+        if pkgs.stdenv.hostPlatform.isDarwin
+        then inputs.nixpkgs-darwin-cached-2.legacyPackages.${pkgs.stdenv.hostPlatform.system}.anki
+        else pkgs.anki;
+      ankiPython = ankiPkg.python;
 
       ankiwebLogin = pkgs.writeText "ankiweb-login.py" ''
         import sys
@@ -54,6 +58,7 @@ in
     in {
       programs.anki = {
         enable = true;
+        package = ankiPkg;
         addons =
           [
             pkgs.ankiAddons.anki-connect
@@ -84,7 +89,7 @@ in
             } < <(keepassxc-cli show -s -a UserName -a Password "${keysDb}" \
               "personal/services/learning/anki" \
               | PYTHONNOUSERSITE=true \
-                PYTHONPATH="${pkgs.anki.lib}/${ankiPython.sitePackages}" \
+                PYTHONPATH="${ankiPkg.lib}/${ankiPython.sitePackages}" \
                 ${ankiPython.interpreter} ${ankiwebLogin})
             if [ -z "$key" ]; then
               echo "AnkiWeb login failed" >&2
