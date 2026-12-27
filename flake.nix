@@ -87,6 +87,11 @@
       url = "git+https://git.kwkaiser.io/kwkaiser/tmt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    wyrda = {
+      url = "git+https://git.kwkaiser.io/kwkaiser/wyrda";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

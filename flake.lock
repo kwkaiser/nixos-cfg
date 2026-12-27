@@ -272,6 +272,23 @@
         "type": "github"
       }
     },
+    "ghostty": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793116308,
+        "narHash": "sha256-ywmIjwix0P5TC8kD/zTmt82CNrLXMFETaWZj0NirpoM=",
+        "owner": "ghostty-org",
+        "repo": "ghostty",
+        "rev": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ghostty-org",
+        "repo": "ghostty",
+        "rev": "83fb95624b0439ee660c2679b43b38c8b63769cd",
+        "type": "github"
+      }
+    },
     "gnome-shell": {
       "flake": false,
       "locked": {
@@ -940,7 +957,8 @@
         "nvf": "nvf",
         "plasma-manager": "plasma-manager",
         "stylix": "stylix",
-        "tmt-go": "tmt-go"
+        "tmt-go": "tmt-go",
+        "wyrda": "wyrda"
       }
     },
     "stylix": {
@@ -1088,6 +1106,27 @@
       "original": {
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
+      }
+    },
+    "wyrda": {
+      "inputs": {
+        "ghostty": "ghostty",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798415229,
+        "narHash": "sha256-OTgglaoXKKCOJU3cUErmFBFaveqRNyd+9qHxZcrKgfs=",
+        "ref": "refs/heads/main",
+        "rev": "4ae322e5b8fd2934e474642e010995bb4b76ca43",
+        "revCount": 18,
+        "type": "git",
+        "url": "https://git.kwkaiser.io/kwkaiser/wyrda"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.kwkaiser.io/kwkaiser/wyrda"
       }
     },
     "xdph": {
