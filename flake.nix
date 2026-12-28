@@ -88,6 +88,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    tmt2 = {
+      url = "git+https://git.kwkaiser.io/kwkaiser/tmt?ref=tmt2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     wyrda = {
       url = "git+https://git.kwkaiser.io/kwkaiser/wyrda";
       inputs.nixpkgs.follows = "nixpkgs";

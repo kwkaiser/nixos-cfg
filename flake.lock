@@ -982,6 +982,7 @@
         "plasma-manager": "plasma-manager",
         "stylix": "stylix",
         "tmt-go": "tmt-go",
+        "tmt2": "tmt2",
         "wyrda": "wyrda"
       }
     },
@@ -1128,6 +1129,27 @@
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
       },
       "original": {
+        "type": "git",
+        "url": "https://git.kwkaiser.io/kwkaiser/tmt"
+      }
+    },
+    "tmt2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798471838,
+        "narHash": "sha256-Zt1VodNQHQX3tJalF1hr+KXOyvEExapTTa36Spavn+I=",
+        "ref": "tmt2",
+        "rev": "0d027d5105f77463b349e9b2a54fc7ce2753df04",
+        "revCount": 89,
+        "type": "git",
+        "url": "https://git.kwkaiser.io/kwkaiser/tmt"
+      },
+      "original": {
+        "ref": "tmt2",
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
       }
