@@ -3,8 +3,6 @@ session="${2:-}"
 
 if root="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)"; then
   :
-elif [ -f "$dir/.tmt" ]; then
-  root="$(cd "$dir" && pwd -P)"
 else
   exit 1
 fi

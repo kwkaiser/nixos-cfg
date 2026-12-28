@@ -28,7 +28,7 @@ If I ask for comments or explanations in an area:
 
 When working locally, never make changes directly to `main` unless explicitly asked. When making changes, prefer to make them in a worktree.
 
-Always prefer to manage worktrees with `tmt`, which provides a thin abstraction layer called "tasks" over groups of worktrees.
+Always prefer to manage worktrees with `tmt`, which provides a thin abstraction layer called "tasks" over groups of worktrees. `tmt` is always below the agent and never orchestrates agents itself.
 
 ```
 usage:
