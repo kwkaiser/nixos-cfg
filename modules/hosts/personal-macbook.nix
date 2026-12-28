@@ -48,6 +48,7 @@
         herdr
         python
         cubby
+        kache
       ];
 
       nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";

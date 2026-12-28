@@ -33,6 +33,7 @@
         tmt
         gh-dash
         rust
+        kache
         tailscale
         graphviz
         java
