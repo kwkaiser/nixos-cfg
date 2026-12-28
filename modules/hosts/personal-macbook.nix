@@ -47,7 +47,7 @@
         spotlight
         herdr
         python
-        wyrda
+        cubby
       ];
 
       nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";

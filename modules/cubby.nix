@@ -1,9 +1,9 @@
 { mkModuleOption, ... }:
 let
   hmModule = { inputs, ... }: {
-    imports = [ inputs.wyrda.homeModules.default ];
+    imports = [ inputs.cubby.homeModules.default ];
 
-    programs.wyrda = {
+    programs.cubby = {
       enable = true;
       dictation = {
         enable = true;
@@ -14,17 +14,17 @@ let
   };
 in
 {
-  options.nixos.modules.wyrda = mkModuleOption { };
-  options.darwin.modules.wyrda = mkModuleOption { };
-  options.homeManager.modules.wyrda = mkModuleOption { };
+  options.nixos.modules.cubby = mkModuleOption { };
+  options.darwin.modules.cubby = mkModuleOption { };
+  options.homeManager.modules.cubby = mkModuleOption { };
 
-  config.homeManager.modules.wyrda = hmModule;
+  config.homeManager.modules.cubby = hmModule;
 
-  config.nixos.modules.wyrda = { config, ... }: {
+  config.nixos.modules.cubby = { config, ... }: {
     home-manager.users.${config.mine.username}.imports = [ hmModule ];
   };
 
-  config.darwin.modules.wyrda = { config, ... }: {
+  config.darwin.modules.cubby = { config, ... }: {
     home-manager.users.${config.mine.username}.imports = [ hmModule ];
     homebrew.casks = [ "anomaly-hex" ];
   };

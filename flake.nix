@@ -93,8 +93,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    wyrda = {
-      url = "git+https://git.kwkaiser.io/kwkaiser/wyrda";
+    cubby = {
+      url = "git+https://git.kwkaiser.io/kwkaiser/cubby";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

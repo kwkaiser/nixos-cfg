@@ -125,6 +125,28 @@
         "type": "github"
       }
     },
+    "cubby": {
+      "inputs": {
+        "ghostty": "ghostty",
+        "hex": "hex",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798478508,
+        "narHash": "sha256-a5RHVK7fwSslaAmnE6V+xGy7AMuPWEBmfCfM6pw6Z/g=",
+        "ref": "refs/heads/main",
+        "rev": "fb79f8ee095a8b03eb646476eb091c7fd2349cbb",
+        "revCount": 35,
+        "type": "git",
+        "url": "https://git.kwkaiser.io/kwkaiser/cubby"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.kwkaiser.io/kwkaiser/cubby"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -311,10 +333,10 @@
     "hex": {
       "inputs": {
         "home-manager": [
-          "wyrda"
+          "cubby"
         ],
         "nixpkgs": [
-          "wyrda",
+          "cubby",
           "nixpkgs"
         ]
       },
@@ -964,6 +986,7 @@
     "root": {
       "inputs": {
         "anki": "anki",
+        "cubby": "cubby",
         "disko": "disko",
         "firefox-addons": "firefox-addons",
         "flake-parts": "flake-parts",
@@ -982,8 +1005,7 @@
         "plasma-manager": "plasma-manager",
         "stylix": "stylix",
         "tmt-go": "tmt-go",
-        "tmt2": "tmt2",
-        "wyrda": "wyrda"
+        "tmt2": "tmt2"
       }
     },
     "stylix": {
@@ -1152,28 +1174,6 @@
         "ref": "tmt2",
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
-      }
-    },
-    "wyrda": {
-      "inputs": {
-        "ghostty": "ghostty",
-        "hex": "hex",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798423195,
-        "narHash": "sha256-Hb4p6xjr5Wqdyh6g8qcOgo2SYSw6RVAcP7t2kytI+NM=",
-        "ref": "refs/heads/main",
-        "rev": "d30e320bba2ba8bbd8125d86a86579a597deaf95",
-        "revCount": 25,
-        "type": "git",
-        "url": "https://git.kwkaiser.io/kwkaiser/wyrda"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.kwkaiser.io/kwkaiser/wyrda"
       }
     },
     "xdph": {
