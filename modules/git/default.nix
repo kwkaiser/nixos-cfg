@@ -22,7 +22,6 @@ let
       config,
       pkgs,
       osConfig,
-      inputs,
       ...
     }:
     {
@@ -31,7 +30,7 @@ let
         [
           git-trim
           git-delete-merged-branches
-          inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.pre-commit
+          pre-commit
           tea
         ]
         ++ [

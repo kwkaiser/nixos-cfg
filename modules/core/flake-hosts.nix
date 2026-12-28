@@ -51,7 +51,6 @@ in
         inputs.home-manager.darwinModules.default
         inputs.stylix.darwinModules.stylix
         allowUnfree
-        { nixpkgs.overlays = [ inputs.nixpkgs-firefox-darwin.overlay ]; }
         hostModule
       ];
     };

@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  inputs,
   ...
 }: let
   link = config.lib.file.mkOutOfStoreSymlink;
@@ -30,7 +29,7 @@ in {
 
     home.packages = with pkgs; [
       claude-code
-      inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.ccusage
+      ccusage
       claude-monitor
       nodejs_24
     ];

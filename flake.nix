@@ -4,22 +4,18 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    # Pinned nixpkgs for claude-code (2.1.88 was yanked from npm)
-    #nixpkgs-claude-code.url = "github:nixos/nixpkgs/55f3084e5d0eb14522f5be012562f80681f50886";
-
-    # Pinned nixpkgs for Darwin packages that crash the linker on current
-    # nixos-unstable: its ld64/libclang_rt combo crashes (Trace/BPT trap: 5)
-    # linking large natively-built binaries (kitty, livekit-libwebrtc/codex).
-    nixpkgs-darwin-stable.url = "github:nixos/nixpkgs/nixos-25.11";
-
+    # Pins for Darwin packages that have no aarch64-darwin build in
+    # cache.nixos.org on current nixos-unstable yet. Each is the snapshot where
+    # its packages are cached; only use them for those packages, on Darwin:
+    #   nixpkgs-darwin-cached:   flyctl (devshell.nix, modules/flyio.nix),
+    #                            handy (modules/handy.nix)
+    #   nixpkgs-darwin-cached-2: anki (modules/anki.nix),
+    #                            colima (modules/docker.nix),
+    #                            opencode (modules/agent/_opencode.nix),
+    #                            herdr (modules/herdr.nix)
     nixpkgs-darwin-cached.url = "github:nixos/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
 
     nixpkgs-darwin-cached-2.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
-
-    # Firefox has no cached aarch64-darwin build in nixpkgs right now (Hydra's
-    # darwin firefox job has been failing since 2026-06-22), so use official
-    # .dmg builds repackaged as a nix derivation instead of building from source.
-    nixpkgs-firefox-darwin.url = "github:bandithedoge/nixpkgs-firefox-darwin";
 
     # Internal repo: fetched over ssh so nix uses the same key as `git clone`,
     # rather than needing a PAT the way the homebrew tap's formula does.

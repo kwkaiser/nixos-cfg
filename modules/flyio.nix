@@ -5,7 +5,10 @@ in
 mkHmFeature "flyio" (
   { pkgs, inputs, ... }:
   let
-    flyctl = inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.flyctl;
+    flyctl =
+      if pkgs.stdenv.hostPlatform.isDarwin
+      then inputs.nixpkgs-darwin-cached.legacyPackages.${pkgs.stdenv.hostPlatform.system}.flyctl
+      else pkgs.flyctl;
     devboxCli = pkgs.writeShellApplication {
       name = "devbox-fly";
       runtimeInputs = [
