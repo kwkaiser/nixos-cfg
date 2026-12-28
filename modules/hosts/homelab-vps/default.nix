@@ -24,7 +24,6 @@
           nfs
           borgmatic
           builder
-          nix-cache
           ci-deploy
           kernel-reboot
           node-exporter

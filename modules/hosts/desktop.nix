@@ -76,7 +76,6 @@
       ];
 
       mine.flakeHost = "desktop";
-      mine.nixCache.enable = false;
       mine.waybar.primaryMonitor = "DP-1";
       mine.waybar.secondaryMonitor = "DP-2";
       mine.syncthing.deviceName = "desktop";

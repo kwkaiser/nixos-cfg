@@ -35,7 +35,6 @@
       system.stateVersion = "25.05";
 
       mine.flakeHost = "homelab";
-      mine.nixCache.enable = false;
       mine.remoteUnlock.requiredKernelModules = [ "ixgbe" ];
       mine.remoteUnlock.ethDevice = "enp8s0f0";
       mine.remoteUnlock.address = "192.168.2.103/24";
