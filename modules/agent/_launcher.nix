@@ -126,7 +126,7 @@
 
   agent = pkgs.writeShellApplication {
     name = "agent";
-    excludeShellChecks = ["SC1090" "SC2329"];
+    excludeShellChecks = ["SC1090" "SC2034" "SC2329"];
     text = ''
       usage() {
         echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [--model <model>] [--effort <effort>] [--session <id>] [args...]" >&2
