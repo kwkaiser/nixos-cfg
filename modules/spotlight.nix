@@ -1,5 +1,7 @@
 { mkModuleOption, ... }:
 let
+  lsregister = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
+
   hmModule =
     {
       config,
@@ -10,7 +12,7 @@ let
     {
       home.activation = {
         rsync-home-manager-applications = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          rsyncArgs="--archive --checksum --chmod=D+w,F-w --copy-unsafe-links --delete"
+          rsyncArgs="--archive --no-times --checksum --chmod=D+w,F-w --copy-unsafe-links --delete"
 
           # Find the home-manager applications directory
           apps_source=""
@@ -35,6 +37,11 @@ let
           if [[ -d "$apps_source" && "$(ls -A "$apps_source" 2>/dev/null)" ]]; then
             mkdir -p "$app_target"
             ${pkgs.rsync}/bin/rsync $rsyncArgs "$apps_source/" "$app_target/"
+            for app in "$app_target"/*.app; do
+              if [[ -d "$app" ]]; then
+                ${lsregister} -f "$app" || true
+              fi
+            done
             echo "Successfully synced $(ls -1 "$apps_source" | wc -l) applications"
           else
             echo "Warning: No applications found in $apps_source"
@@ -55,7 +62,7 @@ in
       app_target_base="${config.mine.homeDir}/Applications"
       app_target="$app_target_base/$moniker"
       mkdir -p "$app_target"
-      ${pkgs.rsync}/bin/rsync --archive --checksum --chmod=D+w,F-w --copy-unsafe-links --delete "$apps_source/" "$app_target"
+      ${pkgs.rsync}/bin/rsync --archive --no-times --checksum --chmod=D+w,F-w --copy-unsafe-links --delete "$apps_source/" "$app_target"
     '';
 
     home-manager.users.${config.mine.username}.imports = [ hmModule ];
