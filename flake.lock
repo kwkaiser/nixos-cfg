@@ -125,8 +125,24 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1797626930,
+        "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "cubby": {
       "inputs": {
+        "crane": "crane",
         "ghostty": "ghostty",
         "hex": "hex",
         "nixpkgs": [
@@ -134,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798478508,
-        "narHash": "sha256-a5RHVK7fwSslaAmnE6V+xGy7AMuPWEBmfCfM6pw6Z/g=",
+        "lastModified": 1798482906,
+        "narHash": "sha256-OM1+f4bGi+5CaIED4M0OhhPr/oK70L/EAnJWF9CHhjc=",
         "ref": "refs/heads/main",
-        "rev": "fb79f8ee095a8b03eb646476eb091c7fd2349cbb",
-        "revCount": 35,
+        "rev": "8f221ce8cdcfc005d5e2b1010d0f5b6c8eda31e0",
+        "revCount": 46,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/cubby"
       },
@@ -976,11 +992,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1798307603,
-        "narHash": "sha256-j/0VCMiaN/01tORrX7CgsgxLvVM01P1Xoo53jpFWpKg=",
+        "lastModified": 1798481412,
+        "narHash": "sha256-ZiMVfJkMX/r9CsHivEdcqjU3AQ0hG261KnWIQGmc+54=",
         "owner": "danth",
         "repo": "stylix",
-        "rev": "f65f62832a895a0c7afa81181a163d285aaf3e0f",
+        "rev": "2569ff281b129e4b6adcf5ac5bd67974813264bd",
         "type": "github"
       },
       "original": {
