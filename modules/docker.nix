@@ -6,9 +6,9 @@ let
     ];
   };
 
-  colimaHmModule = { pkgs, ... }: {
+  colimaHmModule = { pkgs, inputs, ... }: {
     home.packages = with pkgs; [
-      colima
+      inputs.nixpkgs-darwin-cached-2.legacyPackages.${pkgs.stdenv.hostPlatform.system}.colima
       docker-client
     ];
 
