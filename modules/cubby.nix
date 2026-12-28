@@ -5,6 +5,10 @@ let
 
     programs.cubby = {
       enable = true;
+      settings.auto_tags = {
+        enabled = true;
+        model = "openrouter/perplexity/pplx-decider-flash-v1.3:free";
+      };
       dictation = {
         enable = true;
         model = "parakeet_unified_en";
