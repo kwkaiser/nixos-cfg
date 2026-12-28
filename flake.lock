@@ -150,11 +150,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798491531,
-        "narHash": "sha256-GJJyxt1/hcT91cXgz7V8sg01hF2sdTo70NEq4QmE2jM=",
+        "lastModified": 1798496994,
+        "narHash": "sha256-wLcUvMTz+JnmzwcJ0mjY+IA+p+5UxWzJR98KvXQjQD8=",
         "ref": "refs/heads/main",
-        "rev": "fd7621bbdc6f852349fcc114cfaac7d4146aa5e1",
-        "revCount": 75,
+        "rev": "6b86019ddfd6a4f9121690ce629b2377244818c5",
+        "revCount": 91,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/cubby"
       },
@@ -331,17 +331,17 @@
       "flake": false,
       "locked": {
         "host": "gitlab.gnome.org",
-        "lastModified": 1776175984,
-        "narHash": "sha256-RJFlFW8GiMei6oqUGrMkGEvVqOH8U7Q8abc1yK4VKD8=",
+        "lastModified": 1795786243,
+        "narHash": "sha256-N95ScjHYz60XAAkr8qxzXmcevf+PbIB8AJoFBgM14rE=",
         "owner": "GNOME",
         "repo": "gnome-shell",
-        "rev": "e0fdc4c13250e9a9b8ea9594c83925274f4a5dca",
+        "rev": "c3d48039cc35374cd00f05bdb3b36a17809d59a8",
         "type": "gitlab"
       },
       "original": {
         "host": "gitlab.gnome.org",
         "owner": "GNOME",
-        "ref": "50.1",
+        "ref": "51.2",
         "repo": "gnome-shell",
         "type": "gitlab"
       }
@@ -991,11 +991,11 @@
         "tinted-zed": "tinted-zed"
       },
       "locked": {
-        "lastModified": 1798481412,
-        "narHash": "sha256-ZiMVfJkMX/r9CsHivEdcqjU3AQ0hG261KnWIQGmc+54=",
+        "lastModified": 1798492694,
+        "narHash": "sha256-+D0I1g+VGB+kHhfW0Koe6z+LbgDRxLvIOaH/B6U2KPg=",
         "owner": "danth",
         "repo": "stylix",
-        "rev": "2569ff281b129e4b6adcf5ac5bd67974813264bd",
+        "rev": "2d4f87f98b0718cd801389d3f8ec07d6be43fa4a",
         "type": "github"
       },
       "original": {
