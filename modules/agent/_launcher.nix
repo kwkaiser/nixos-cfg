@@ -2,7 +2,6 @@
   pkgs,
   lib,
   config,
-  options,
   ...
 }: let
   cfg = config.mine.agent;
@@ -63,26 +62,27 @@
   launchers = {
     claude = ''
       claude_state
-      if [ -n "''${TMT_DIR:-}" ]; then
+      if [ -f .tmt ]; then
+        trust_dir="$PWD"
         (
           umask 077
           f="''${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
           t="$f.$$.tmp"
-          if ${pkgs.jq}/bin/jq -e --arg d "$TMT_DIR" '.projects[$d].hasTrustDialogAccepted == true' "$f" > /dev/null 2>&1; then
+          if ${pkgs.jq}/bin/jq -e --arg d "$trust_dir" '.projects[$d].hasTrustDialogAccepted == true' "$f" > /dev/null 2>&1; then
             exit 0
           fi
           if [ -f "$f" ]; then
-            ${pkgs.jq}/bin/jq --arg d "$TMT_DIR" '.projects[$d].hasTrustDialogAccepted = true' "$f" > "$t" 2>/dev/null || exit 1
+            ${pkgs.jq}/bin/jq --arg d "$trust_dir" '.projects[$d].hasTrustDialogAccepted = true' "$f" > "$t" 2>/dev/null || exit 1
             [ -s "$t" ] || exit 1
           else
             mkdir -p "$(dirname "$f")" || exit 1
-            ${pkgs.jq}/bin/jq -n --arg d "$TMT_DIR" '{projects: {($d): {hasTrustDialogAccepted: true}}}' > "$t" || exit 1
+            ${pkgs.jq}/bin/jq -n --arg d "$trust_dir" '{projects: {($d): {hasTrustDialogAccepted: true}}}' > "$t" || exit 1
           fi
           mv "$t" "$f" || {
             rm -f "$t"
             exit 1
           }
-        ) || echo "agent: could not mark $TMT_DIR trusted" >&2
+        ) || echo "agent: could not mark $trust_dir trusted" >&2
       fi
       export CLAUDE_CODE_CERT_STORE="''${CLAUDE_CODE_CERT_STORE:-bundled}"
       flags=(--dangerously-skip-permissions)
@@ -134,12 +134,12 @@
       }
 
       dir_profile() {
-        case "''${TMT_BASE:-$PWD}/" in
+        case "$PWD/" in
       ${dirCases "profile"}  esac
       }
 
       dir_harness() {
-        case "''${TMT_BASE:-$PWD}/" in
+        case "$PWD/" in
       ${dirCases "harness"}  esac
       }
 
@@ -228,11 +228,7 @@
   '';
 
 in {
-  config = lib.mkIf (cfg.enabledHarnesses != []) (lib.mkMerge [
-    {home.packages = [agent agentCompletion];}
-
-    (lib.optionalAttrs (options ? programs.tmt) {
-      programs.tmt.settings.agent = "agent";
-    })
-  ]);
+  config = lib.mkIf (cfg.enabledHarnesses != []) {
+    home.packages = [agent agentCompletion];
+  };
 }

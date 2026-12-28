@@ -968,8 +968,7 @@
         "nvf": "nvf",
         "plasma-manager": "plasma-manager",
         "stylix": "stylix",
-        "tmt-go": "tmt-go",
-        "tmt2": "tmt2"
+        "tmt-go": "tmt-go"
       }
     },
     "stylix": {
@@ -1115,27 +1114,6 @@
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
       },
       "original": {
-        "type": "git",
-        "url": "https://git.kwkaiser.io/kwkaiser/tmt"
-      }
-    },
-    "tmt2": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798472612,
-        "narHash": "sha256-8DRbKOpH08GrPhnwsnjuEX1R5FPFto7mcDz/SUkRRBc=",
-        "ref": "tmt2",
-        "rev": "18382820d6662e6740a432a9d291414ec12ec0df",
-        "revCount": 90,
-        "type": "git",
-        "url": "https://git.kwkaiser.io/kwkaiser/tmt"
-      },
-      "original": {
-        "ref": "tmt2",
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/tmt"
       }

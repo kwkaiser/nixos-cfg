@@ -103,10 +103,6 @@ mkHmFeature "tmux" (
         set -g popup-border-lines rounded
         set -g popup-border-style "fg=${hex.base0D}"
 
-        bind-key g display-popup -E -e TMT_POPUP=1 -w 80% -h 70% -d "#{pane_current_path}" "tmt pick || { echo 'press enter'; read _; }"
-        bind-key G display-popup -E -e TMT_POPUP=1 -w 80% -h 70% -d "#{pane_current_path}" "tmt create || { echo 'press enter'; read _; }"
-        bind-key X display-popup -E -e TMT_POPUP=1 -w 60% -h 40% -d "#{pane_current_path}" "tmt close || { echo 'press enter'; read _; }"
-
         # Select window 1-10, auto-create if doesn't exist
         bind-key 1 run-shell 'tmux select-window -t :1 2>/dev/null || tmux new-window -t :1'
         bind-key 2 run-shell 'tmux select-window -t :2 2>/dev/null || tmux new-window -t :2'

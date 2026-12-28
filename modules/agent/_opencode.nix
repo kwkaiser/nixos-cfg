@@ -55,7 +55,6 @@
     );
     "${dir}/AGENTS.md".source = link profile.contextFile;
     "${dir}/themes".source = link "${configHome}/opencode/themes";
-    "${dir}/plugins/tmt-fork.ts".source = ./opencode-plugins/tmt-fork.ts;
   };
 in {
   options.mine.agent.opencode.enable = lib.mkEnableOption "opencode";

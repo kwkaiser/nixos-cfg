@@ -4,26 +4,6 @@
   config,
   ...
 }: let
-  tmtHooks = lib.optionalAttrs (config.programs.tmt.enable or false) (
-    let
-      tmt = lib.getExe config.programs.tmt.finalPackage;
-      hook = command: timeout: [
-        {
-          hooks = [
-            {
-              type = "command";
-              inherit command timeout;
-            }
-          ];
-        }
-      ];
-    in {
-      WorktreeCreate = hook "${tmt} __worktree" 600;
-      SubagentStart = hook "${tmt} __subagent start" 30;
-      SubagentStop = hook "${tmt} __subagent stop" 120;
-    }
-  );
-
   forbiddenPattern = lib.concatStringsSep "|" config.mine.agent.forbiddenCommands;
 
   claudeSettings = {
@@ -45,7 +25,7 @@
       "context-mode@claude-context-mode" = true;
     };
 
-    hooks = tmtHooks // {
+    hooks = {
       PreToolUse = [
         {
           matcher = "Bash";

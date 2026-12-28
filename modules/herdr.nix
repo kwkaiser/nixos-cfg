@@ -267,30 +267,6 @@ mkHmFeature "herdr" (
               width = 50;
               height = 4;
             }
-            {
-              key = "prefix+g";
-              type = "popup";
-              command = "TMT_POPUP=1 tmt pick || { echo 'press enter'; read _; }";
-              description = "tmt pick";
-              width = "80%";
-              height = "70%";
-            }
-            {
-              key = "prefix+shift+g";
-              type = "popup";
-              command = "TMT_POPUP=1 tmt create || { echo 'press enter'; read _; }";
-              description = "tmt create";
-              width = "80%";
-              height = "70%";
-            }
-            {
-              key = "prefix+shift+x";
-              type = "popup";
-              command = "TMT_POPUP=1 tmt close || { echo 'press enter'; read _; }";
-              description = "tmt close";
-              width = "60%";
-              height = "40%";
-            }
           ];
         };
       };

@@ -11,13 +11,18 @@ Do not push, rebase, amend commits, or open a pull request.
 
 ## 1. Read the task
 
-This only runs inside a task session, where `TMT_TASK` is set. Read its metadata:
+This only runs from inside a `tmt` task. Find the task directory and read its metadata:
 
 ```sh
-tmt ls --json | jq -e --arg t "$TMT_TASK" '.[] | select(.topic == $t)'
+dir="$PWD"
+while [ "$dir" != / ] && [ ! -f "$dir/.tmt" ]; do
+  dir="$(dirname "$dir")"
+done
+[ -f "$dir/.tmt" ] || { echo "not inside a tmt task"; exit 1; }
+tmt ls --json | jq -e --arg d "$dir" '.[] | select(.dir == $d)'
 ```
 
-Use `.base` for the base directory, `.dir` for the task directory, `.repos[].name` for the worktree repos, and `.repos[].branch` for their branches. If `TMT_TASK` is unset or no task matches, stop and say `/wrapup` only runs inside a task session. If `.repos` is empty, there is nothing to merge; stop and report that instead of closing the task.
+Use `.topic` for the task name, `.base` for the base directory, `.dir` for the task directory, `.repos[].name` for the worktree repos, and `.repos[].branch` for their branches. If no task matches, stop and say `/wrapup` only runs inside a `tmt` task. If `.repos` is empty, there is nothing to merge; stop and report that instead of closing the task.
 
 ## 2. Bring the underlying repos up to date
 
@@ -67,7 +72,7 @@ After each merge, verify the branch is contained in `main`:
 git -C "<base>/<repo>" merge-base --is-ancestor "<branch>" main
 ```
 
-Only proceed once every worktree branch is confirmed merged. Do not run `tmt done` or `tmt close` until this check passes for all repos.
+Only proceed once every worktree branch is confirmed merged. Do not run `tmt rm` until this check passes for all repos.
 
 ## 5. Close the task
 
@@ -78,10 +83,10 @@ git -C "<base>/<repo>" worktree remove --force "<dir>/<repo>"
 git -C "<base>/<repo>" branch -D "<branch>"
 ```
 
-After removing every worktree and branch, run this as the final action:
+After removing every worktree and branch, run this as the final action with the task's `.topic`:
 
 ```sh
-tmt done -y "$TMT_TASK"
+tmt rm -y "<topic>"
 ```
 
-It removes the task directory and ends this session. Because the worktrees are already gone, `tmt done` does not need force and closes cleanly even though `main` has not been pushed. If it reports an error instead of closing the session, report that error and do not force the removal.
+It removes the task directory; the harness session is unaffected. Because the worktrees are already gone, `tmt rm` does not need force and removes cleanly even though `main` has not been pushed. If it reports an error instead, report that error and do not force the removal.
