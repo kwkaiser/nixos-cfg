@@ -15,6 +15,7 @@
         ci-deploy = true;
         wireguard = true;
         tailnet-dns = true;
+        nix-cache = true;
         module-hardening = true;
         fail2ban = true;
       };

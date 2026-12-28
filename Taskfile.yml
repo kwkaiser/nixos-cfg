@@ -93,6 +93,20 @@ tasks:
           echo "Installed /etc/wireguard/wg0-private-key on $host (remote via ssh)"
         fi
 
+  install-attic-secrets:
+    desc: Fetch Attic secrets from secretspec and install them on homelab-vps
+    cmds:
+      - |
+        host="{{.CLI_ARGS}}"
+        host="${host:-homelab-vps}"
+        source ensure-kdbx-password
+        ssh "$host" 'sudo install -d -m 0750 -o root -g root /etc/nix/attic'
+        secretspec get ATTIC_SERVER_JWT_SECRET | sed 's|^|ATTIC_SERVER_TOKEN_RS256_SECRET_BASE64=|' | ssh "$host" 'sudo tee /etc/nix/attic/env >/dev/null'
+        secretspec get ATTIC_CACHE_KEYPAIR | ssh "$host" 'sudo tee /etc/nix/attic/cache-keypair >/dev/null'
+        secretspec get ATTIC_PUSH_TOKEN | ssh "$host" 'sudo tee /etc/nix/attic/push-token >/dev/null'
+        ssh "$host" 'sudo chmod 600 /etc/nix/attic/env /etc/nix/attic/cache-keypair /etc/nix/attic/push-token'
+      - echo "Installed Attic secrets"
+
   clean:
     cmds:
       - rm -rf data

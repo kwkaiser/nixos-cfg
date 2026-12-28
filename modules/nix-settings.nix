@@ -73,6 +73,24 @@
     };
   };
 
+  cacheOptions = {lib, ...}: {
+    options.mine.nixCache = {
+      enable =
+        lib.mkEnableOption "substituting from the private Attic cache"
+        // {default = true;};
+      url = lib.mkOption {
+        type = lib.types.str;
+        default = "https://cache.kwkaiser.io/homelab";
+        description = "Attic binary cache URL used as a substituter by this host.";
+      };
+      publicKey = lib.mkOption {
+        type = lib.types.str;
+        default = "homelab:bJUBdyPZG7DqVs1/t+Vu/PbNVdmERuH8cL51olclgZc=";
+        description = "Public signing key of the private Attic cache.";
+      };
+    };
+  };
+
   mkRemoteBuild = {
     config,
     lib,
@@ -97,6 +115,12 @@
     remoteSubstituters = lib.optionals enabled [
       "ssh-ng://${config.mine.builder.sshUser}@${config.mine.builder.hostName}?ssh-key=/etc/nix/build-keys/builder&base64-ssh-public-host-key=${config.mine.builder.publicHostKey}&trusted=true"
     ];
+    cacheSubstituters = lib.optionals config.mine.nixCache.enable [
+      config.mine.nixCache.url
+    ];
+    cacheTrustedPublicKeys = lib.optionals config.mine.nixCache.enable [
+      config.mine.nixCache.publicKey
+    ];
   };
 in {
   options.nixos.modules.nix-settings = mkModuleOption {};
@@ -110,7 +134,7 @@ in {
   }: let
     remote = mkRemoteBuild {inherit config lib;};
   in {
-    imports = [builderOptions];
+    imports = [builderOptions cacheOptions];
 
     nixpkgs.config.allowUnfree = true;
     nixpkgs.config.allowUnfreePredicate = _: true;
@@ -139,7 +163,8 @@ in {
           "flakes"
         ];
         builders-use-substitutes = true;
-        extra-substituters = remote.remoteSubstituters;
+        extra-substituters = remote.remoteSubstituters ++ remote.cacheSubstituters;
+        extra-trusted-public-keys = remote.cacheTrustedPublicKeys;
       };
     };
   };
@@ -152,7 +177,7 @@ in {
   }: let
     remote = mkRemoteBuild {inherit config lib;};
   in {
-    imports = [builderOptions];
+    imports = [builderOptions cacheOptions];
 
     nixpkgs.config.allowUnfree = true;
     nixpkgs.config.allowUnfreePredicate = _: true;
@@ -211,7 +236,8 @@ in {
           "flakes"
         ];
         builders-use-substitutes = true;
-        extra-substituters = remote.remoteSubstituters;
+        extra-substituters = remote.remoteSubstituters ++ remote.cacheSubstituters;
+        extra-trusted-public-keys = remote.cacheTrustedPublicKeys;
       };
     };
   };
