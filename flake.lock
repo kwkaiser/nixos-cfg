@@ -308,6 +308,30 @@
         "type": "gitlab"
       }
     },
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "wyrda"
+        ],
+        "nixpkgs": [
+          "wyrda",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798415758,
+        "narHash": "sha256-4ORdW1kj8trVaU4pc03oVcPCTyTgAB+2T3I9XgtiwhU=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "dc6f7271e5d9f7fe3e46b6f9d69231f184788ee9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1111,16 +1135,17 @@
     "wyrda": {
       "inputs": {
         "ghostty": "ghostty",
+        "hex": "hex",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798415229,
-        "narHash": "sha256-OTgglaoXKKCOJU3cUErmFBFaveqRNyd+9qHxZcrKgfs=",
+        "lastModified": 1798423195,
+        "narHash": "sha256-Hb4p6xjr5Wqdyh6g8qcOgo2SYSw6RVAcP7t2kytI+NM=",
         "ref": "refs/heads/main",
-        "rev": "4ae322e5b8fd2934e474642e010995bb4b76ca43",
-        "revCount": 18,
+        "rev": "d30e320bba2ba8bbd8125d86a86579a597deaf95",
+        "revCount": 25,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/wyrda"
       },
