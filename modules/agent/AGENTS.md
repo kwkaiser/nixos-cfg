@@ -24,14 +24,23 @@ If I ask for comments or explanations in an area:
 
 - Prefer to solidify basic functionality, services, dataflow, etc *before* running tests for net-new functionality
 
-## Parallel work with `tmt`
+## Worktrees with `tmt`
 
-When work splits into independent streams across one or more repos, suggest `tmt` to orchestrate them in parallel rather than juggling branches in one checkout:
+Always use `tmt` to create, track and remove worktrees. Never use `git worktree` directly or your harness's built-in worktree tools unless a skill or I tell you to. When work splits into independent streams across one or more repos, give each stream its own `tmt` task rather than juggling branches in one checkout.
 
-- `tmt new -d --prompt "<instructions>" <base> <topic> [repo...]` creates worktrees on `u/kwkaiser/<topic>-1` and starts a session whose agent begins on those instructions (`--prompt-file <path>` for longer briefs). Always pass `-d` so my terminal isn't switched to the new session
-- `tmt add -t <topic> <repo>` converts a read-only symlinked repo in a task into a worktree
-- `tmt ls --json -p` reports each task's session, setup status, per-repo dirty/unpushed state and PR status; use it to track progress
-- `tmt done -y <topic>` removes a task only if it is safe to; `tmt gc -y` cleans up tasks whose PRs are merged or closed
+If you are already inside a task (`TMT_TASK` is set, or your working directory is under `$TMT_ROOT`, default `~/tasks`), work in its existing worktrees. Only create another task for a separate stream of work.
+
+How to run it depends on your harness:
+
+- **CLI harness** (running in a terminal, e.g. Claude Code or OpenCode): run `tmt` normally, and always pass `-d` to `tmt new` and `tmt open` so my terminal isn't switched to the new session
+- **Non-CLI harness** (desktop app, IDE extension, web, etc.): prefix every command with `TMT_MUX=none`, e.g. `TMT_MUX=none tmt new <base> <topic> [repo...]`. This creates the worktrees without opening a session or starting an agent, so skip `--prompt` and do the work in the worktrees yourself. `open`, `window`, `pick`, `switch` and `close` are unavailable in this mode
+
+Commands:
+
+- `tmt new -d --prompt "<instructions>" <base> <topic> [repo...]` creates worktrees on `u/kwkaiser/<topic>-1` and starts a session whose agent begins on those instructions (`--prompt-file <path>` for longer briefs). `<base>` is the directory containing the repos, and worktrees land in `$TMT_ROOT/<base name>/<base name>-<topic>/<repo>`
+- `tmt add -t <task> <repo>` converts a read-only symlinked repo in a task into a worktree
+- `tmt ls --json -p` reports each task's session, setup status, per-repo dirty/unpushed state and PR status; use it to track progress and to find a task's full name (`<base name>-<topic>`)
+- `tmt done -y <task>` removes a task only if it is safe to; `tmt gc -y` cleans up tasks whose PRs are merged or closed
 
 # Git & Pull requests
 
@@ -41,6 +50,7 @@ When work splits into independent streams across one or more repos, suggest `tmt
 
 ## Branch conventions:
 
+- NEVER edit files or commit on `main` unless I specifically ask for it. If the checkout is on `main`, create a `tmt` task and make the changes in its worktree instead
 - Prefix branches with `u/kwkaiser/<topic>-<branch iter>`. For example:
     - `u/kwkaiser/foo-setup-1`
     - `u/kwkaiser/foo-setup-2`
