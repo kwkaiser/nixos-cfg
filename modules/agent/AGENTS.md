@@ -24,18 +24,20 @@ If I ask for comments or explanations in an area:
 
 - Prefer to solidify basic functionality, services, dataflow, etc *before* running tests for net-new functionality
 
-## Worktrees with `tmt2`
+## Working locally with worktrees and `tmt2`
+
+When working locally, never make changes directly to `main` unless explicitly asked. When making changes, prefer to make them in a worktree.
 
 Always prefer to manage worktrees with `tmt2`, which provides a thin abstraction layer called "tasks" over groups of worktrees.
 
 ```
 usage:
-  tmt new [-B branch] <base> <topic> [repo...]
-  tmt init [-f] [--description text] [dir]
-  tmt add [-t topic] <repo...>
-  tmt ls [--json]
-  tmt fresh [base]
-  tmt rm [-f] [-y] [topic]
+  tmt2 new [-B branch] <base> <topic> [repo...]
+  tmt2 init [-f] [--description text] [dir]
+  tmt2 add [-t topic] <repo...>
+  tmt2 ls [--json]
+  tmt2 fresh [base]
+  tmt2 rm [-f] [-y] [topic]
 ```
 
 # Git & Pull requests
@@ -46,7 +48,7 @@ usage:
 
 ## Branch conventions:
 
-- NEVER edit files or commit on `main` unless I specifically ask for it. If the checkout is on `main`, create a `tmt` task and make the changes in its worktree instead
+- NEVER edit files or commit on `main` unless I specifically ask for it. If the checkout is on `main`, create a `tmt2` task and make the changes in its worktree instead
 - Prefix branches with `u/kwkaiser/<topic>-<branch iter>`. For example:
     - `u/kwkaiser/foo-setup-1`
     - `u/kwkaiser/foo-setup-2`
