@@ -38,6 +38,7 @@
         graphviz
         java
         sftp-browser
+        cubby
       ];
 
       nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";
