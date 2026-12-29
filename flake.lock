@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798220945,
-        "narHash": "sha256-avC71XV2WpvVaSq5GlThWtUMVdZcQtxHI1UXcnrvVog=",
+        "lastModified": 1798580894,
+        "narHash": "sha256-w2ySTCEFTS5C5KLbOeHBK9ojwC6GpPznyE4+h68UuAA=",
         "ref": "refs/heads/main",
-        "rev": "702f1f9ec777f355c70110c3c55044167980d638",
-        "revCount": 36,
+        "rev": "1bef3b0dd466ec12ce45dcbdb5483cbfa9b6f921",
+        "revCount": 37,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/anki"
       },
@@ -151,11 +151,11 @@
         "opencode": "opencode"
       },
       "locked": {
-        "lastModified": 1798575346,
-        "narHash": "sha256-O0CpX6RbE9fY83WiRfVNMZy0TQkhM+7zTU2TpCenvqM=",
+        "lastModified": 1798584873,
+        "narHash": "sha256-pR82uDf4PtOS7LDay23/2FF3yDJI1gzKYbS++mRXjC8=",
         "ref": "refs/heads/main",
-        "rev": "1b22d6d7287bf9d94daaa84e38c6819a5c5b4ecc",
-        "revCount": 129,
+        "rev": "c1e618de71d251d0683b53dcae94538b99a83126",
+        "revCount": 132,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/cubby"
       },
