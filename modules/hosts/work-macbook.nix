@@ -51,6 +51,7 @@
       mine.builder.enable = false;
       mine.git.signingKey = "RD6eqflf19EJJRF4Hj0NlpBq5Pzz9x7sq4mBe36lya8";
       # mine.syncthing.deviceName = "work-macbook";
+      mine.ssh.server.enable = false;
       mine.docker.backend = "colima";
 
       mine.aero.displayLayout = let
