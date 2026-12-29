@@ -3,12 +3,15 @@ let
   hmModule = { inputs, config, lib, ... }: let
     c = config.lib.stylix.colors.withHashtag;
     agent = config.mine.agent or null;
+    stripHarnesses = lib.mapAttrs (_: server: removeAttrs server ["harnesses"]);
     agentMcpServers =
       if agent == null
       then {}
-      else
-        lib.mapAttrs (_: server: removeAttrs server ["harnesses"])
-        (lib.foldl' (servers: profile: servers // profile.mcpServers) agent.common.mcpServers (lib.attrValues agent.profiles));
+      else stripHarnesses agent.common.mcpServers;
+    agentMcpProfiles =
+      if agent == null
+      then {}
+      else lib.mapAttrs (_: profile: {mcpServers = stripHarnesses profile.mcpServers;}) agent.profiles;
     theme = {
       "$schema" = "https://opencode.ai/desktop-theme.json";
       name = "Stylix";
@@ -84,6 +87,8 @@ let
     programs.cubby = {
       enable = true;
       mcpServers = agentMcpServers;
+      mcpProfiles = agentMcpProfiles;
+      mcpProfile = if agent == null then null else agent.defaultProfile;
       settings.auto_tags = {
         enabled = true;
         model = "openrouter/perplexity/pplx-decider-flash-v1.3:free";
