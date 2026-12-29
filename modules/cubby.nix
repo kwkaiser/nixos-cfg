@@ -1,7 +1,14 @@
 { mkModuleOption, ... }:
 let
-  hmModule = { inputs, config, ... }: let
+  hmModule = { inputs, config, lib, ... }: let
     c = config.lib.stylix.colors.withHashtag;
+    agent = config.mine.agent or null;
+    agentMcpServers =
+      if agent == null
+      then {}
+      else
+        lib.mapAttrs (_: server: removeAttrs server ["harnesses"])
+        (lib.foldl' (servers: profile: servers // profile.mcpServers) agent.common.mcpServers (lib.attrValues agent.profiles));
     theme = {
       "$schema" = "https://opencode.ai/desktop-theme.json";
       name = "Stylix";
@@ -76,6 +83,7 @@ let
 
     programs.cubby = {
       enable = true;
+      mcpServers = agentMcpServers;
       settings.auto_tags = {
         enabled = true;
         model = "openrouter/perplexity/pplx-decider-flash-v1.3:free";
