@@ -149,10 +149,24 @@ in {
     programs.ssh.startAgent = true;
   };
 
-  config.darwin.modules.ssh = {config, ...}: {
+  config.darwin.modules.ssh = {
+    config,
+    lib,
+    ...
+  }: {
     imports = [serverOption];
     home-manager.users.${config.mine.username}.imports = [hmModule];
-    services.openssh.enable = config.mine.ssh.server.enable;
+    services.openssh = {
+      enable = config.mine.ssh.server.enable;
+      allowUsers = lib.mkIf config.mine.ssh.server.enable [config.mine.username];
+      extraConfig = lib.mkIf config.mine.ssh.server.enable ''
+        PasswordAuthentication no
+        KbdInteractiveAuthentication no
+        PermitRootLogin no
+        MaxAuthTries 3
+        LoginGraceTime 30
+      '';
+    };
     launchd.user.agents.ssh-config-guard = {
       serviceConfig = {
         ProgramArguments = [
