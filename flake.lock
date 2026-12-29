@@ -147,14 +147,15 @@
         "hex": "hex",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "opencode": "opencode"
       },
       "locked": {
-        "lastModified": 1798496994,
-        "narHash": "sha256-wLcUvMTz+JnmzwcJ0mjY+IA+p+5UxWzJR98KvXQjQD8=",
+        "lastModified": 1798559015,
+        "narHash": "sha256-WZsxVuCKroeaqD4SHAPUhyuqyLucgNLekDSfoJoWFH8=",
         "ref": "refs/heads/main",
-        "rev": "6b86019ddfd6a4f9121690ce629b2377244818c5",
-        "revCount": 91,
+        "rev": "d1677abb6ad4ebc6437dc827333785235ff4204a",
+        "revCount": 115,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/cubby"
       },
@@ -901,6 +902,23 @@
       "original": {
         "owner": "NotAShelf",
         "repo": "nvf",
+        "type": "github"
+      }
+    },
+    "opencode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798492966,
+        "narHash": "sha256-5qCkGE3la6NDL5spaHBGS47Ge/L0E3r0Ze8CumC6Ja4=",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "09fb927b6d2ec0baf56c7049d5c442efc4db52d8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "09fb927b6d2ec0baf56c7049d5c442efc4db52d8",
         "type": "github"
       }
     },
