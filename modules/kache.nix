@@ -1,7 +1,8 @@
 { mkModuleOption, ... }:
 let
   maxSize = "40GiB";
-  sharedStore = "/nix/var/cache/kache";
+  sharedStore = "/Users/Shared/kache";
+  nixStoreLink = "/nix/var/cache/kache";
 
   wrapperModule = { pkgs, ... }: {
     home.packages = [ pkgs.kache ];
@@ -46,10 +47,20 @@ in
       mkdir -p ${sharedStore}
       chown root:nixbld ${sharedStore}
       /bin/chmod 0770 ${sharedStore}
-      /bin/chmod -N ${sharedStore}
+      /bin/chmod -R -N ${sharedStore} || echo "could not reset some kache permissions" >&2
       for who in group:nixbld user:${config.mine.username}; do
-        /bin/chmod +a "$who allow list,search,add_file,add_subdirectory,delete_child,read,write,execute,append,delete,readattr,writeattr,readextattr,writeextattr,readsecurity,file_inherit,directory_inherit" ${sharedStore}
+        /bin/chmod -R +a "$who allow list,search,add_file,add_subdirectory,delete_child,read,write,execute,append,delete,readattr,writeattr,readextattr,writeextattr,readsecurity,file_inherit,directory_inherit" ${sharedStore} || echo "could not grant $who access to some kache files" >&2
       done
+
+      mkdir -p "$(dirname ${nixStoreLink})"
+      if [ ! -L ${nixStoreLink} ]; then
+        rmdir ${nixStoreLink} 2>/dev/null || true
+      fi
+      if [ -L ${nixStoreLink} ] || [ ! -e ${nixStoreLink} ]; then
+        ln -sfn ${sharedStore} ${nixStoreLink}
+      else
+        echo "${nixStoreLink} already has contents; move them to ${sharedStore} to share the cache" >&2
+      fi
     '';
   };
 }
