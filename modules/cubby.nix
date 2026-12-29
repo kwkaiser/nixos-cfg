@@ -86,6 +86,7 @@ let
 
     programs.cubby = {
       enable = true;
+      keepBuildCache = true;
       mcpServers = agentMcpServers;
       mcpProfiles = agentMcpProfiles;
       mcpProfile = if agent == null then null else agent.defaultProfile;

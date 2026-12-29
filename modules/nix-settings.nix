@@ -211,7 +211,6 @@ in {
           "flakes"
         ];
         builders-use-substitutes = true;
-        extra-substituters = remote.remoteSubstituters;
       };
     };
   };
