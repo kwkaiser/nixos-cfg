@@ -151,11 +151,11 @@
         "opencode": "opencode"
       },
       "locked": {
-        "lastModified": 1798648734,
-        "narHash": "sha256-ymtzZmuiqSEzs20P1QZ1bHWaCULQrI+sx9DmsKXedxk=",
+        "lastModified": 1798657127,
+        "narHash": "sha256-OwGrTOo1yFwiIUQmVIwZfwn0K1vByW8Xaw9D6Yq/kLI=",
         "ref": "refs/heads/main",
-        "rev": "6d16a0e8850f7f35aa6dd3317cd6619ed3bb4527",
-        "revCount": 203,
+        "rev": "ec6ea8448e630e7474108956729cc47fd56278a3",
+        "revCount": 205,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/cubby"
       },
