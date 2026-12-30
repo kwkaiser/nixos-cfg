@@ -75,14 +75,18 @@
         "loom"
       ];
 
-      home-manager.users.${config.mine.username}.mine.agent = {
-        claude.enable = true;
-        defaultProfile = "work";
-        profiles.work.mcpServers.grafana = {
-          command = "${pkgs.mcp-grafana}/bin/mcp-grafana";
-          env = {
-            GRAFANA_URL = "\${GRAFANA_URL}";
-            GRAFANA_SERVICE_ACCOUNT_TOKEN = "\${GRAFANA_SERVICE_ACCOUNT_TOKEN}";
+      home-manager.users.${config.mine.username} = {
+        programs.cubby.defaultModel = "amazon-bedrock/us.anthropic.claude-opus-5-6";
+
+        mine.agent = {
+          claude.enable = true;
+          defaultProfile = "work";
+          profiles.work.mcpServers.grafana = {
+            command = "${pkgs.mcp-grafana}/bin/mcp-grafana";
+            env = {
+              GRAFANA_URL = "\${GRAFANA_URL}";
+              GRAFANA_SERVICE_ACCOUNT_TOKEN = "\${GRAFANA_SERVICE_ACCOUNT_TOKEN}";
+            };
           };
         };
       };
