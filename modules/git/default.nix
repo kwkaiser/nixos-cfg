@@ -21,6 +21,7 @@ let
     {
       config,
       pkgs,
+      lib,
       osConfig,
       ...
     }:
@@ -43,6 +44,12 @@ let
         enable = true;
         lfs.enable = true;
         signing.format = null;
+        includes = lib.optionals osConfig.mine.git.signCommits (
+          lib.mapAttrsToList (dir: key: {
+            condition = "gitdir:${dir}/";
+            contents.gpg.ssh.defaultKeyCommand = "${signingKeyCommand pkgs key}";
+          }) osConfig.mine.git.directorySigningKeys
+        );
         settings = {
           user.name = osConfig.mine.email;
           user.email = osConfig.mine.email;
@@ -87,12 +94,29 @@ let
       };
     };
 
-  gitOptions = { lib, ... }: {
+  gitOptions = { config, lib, ... }: {
     options.mine.git.signCommits = lib.mkEnableOption "Whether or not to sign commits with usual key";
     options.mine.git.signingKey = lib.mkOption {
       type = lib.types.str;
-      default = "AAAAB3NzaC1yc2EAAAADAQABAAABgQDTAi1Dr0jHCqvAKGnZzpFy0I7AqB2aDTih8cxq0Q3ZkaAJK0lhbmm";
+      default = config.mine.git.signingKeys.personal;
       description = "SHA256 fingerprint (or public key fragment) of the agent key used to sign commits";
+    };
+    options.mine.git.signingKeys = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      readOnly = true;
+      default = {
+        personal = "AAAAB3NzaC1yc2EAAAADAQABAAABgQDTAi1Dr0jHCqvAKGnZzpFy0I7AqB2aDTih8cxq0Q3ZkaAJK0lhbmm";
+        work = "RD6eqflf19EJJRF4Hj0NlpBq5Pzz9x7sq4mBe36lya8";
+      };
+      description = "Known signing keys by name, as SHA256 fingerprints or public key fragments";
+    };
+    options.mine.git.directorySigningKeys = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = {
+        "~/Documents/personal" = config.mine.git.signingKeys.personal;
+        "~/Documents/lila" = config.mine.git.signingKeys.work;
+      };
+      description = "Signing keys for repos under a directory, overriding mine.git.signingKey";
     };
   };
 in
