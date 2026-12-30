@@ -40,6 +40,25 @@ usage:
   tmt rm [-f] [-y] [topic]
 ```
 
+## Delegation
+
+Prefer to structure problems in such away that the session model can delegate problems out to a subagent with a model of caliber appropriate to the difficulty of the problem. More complex or longer running tasks may necessitate more powerput models, but generally, aim for cheaper / more cost effective models. Here is a quick ladder to draw from:
+
+```
+As of 2026-12-29:
+
+| Tier       | Model                  | Index | Blended $/1M | Input $/1M | Output $/1M |
+|------------|------------------------|-------|--------------|------------|-------------|
+| Budget     | DeepSeek V4.1 Flash    | 40    | $0.026       | $0.015     | $0.06       |
+| Value      | Kimi K3.2 Flash        | 44    | $0.525       | $0.30      | $1.20       |
+| Mid        | GPT-6.1 Terra          | 47    | $2.00        | $1.00      | $5.00       |
+| Upper-mid  | Gemini Helium          | 55    | $3.00        | $1.50      | $7.50       |
+| High       | Claude Sonnet 5.6      | 59    | $4.00        | $2.00      | $10.00      |
+| Frontier   | Claude Opus 5.6        | 65    | $8.00        | $4.00      | $20.00      |
+```
+
+When delegating out like this, prefer for subagents to make their changes in tasks (isolated).
+
 # Git & Pull requests
 
 ## Pull requests
