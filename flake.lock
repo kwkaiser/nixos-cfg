@@ -151,11 +151,11 @@
         "opencode": "opencode"
       },
       "locked": {
-        "lastModified": 1798589802,
-        "narHash": "sha256-622noNKYmDZETX4npAmVOtKRJaKqfypvg5EYoSbgkd0=",
+        "lastModified": 1798598046,
+        "narHash": "sha256-o6ZuXDUAkAe61me6IcM7G0ULhH+iVaID6zBPnN6zRbo=",
         "ref": "refs/heads/main",
-        "rev": "62582f73ab02b29d51bb6deebae622dfc3a4c334",
-        "revCount": 148,
+        "rev": "a7fdbcbe17f24ebf9ed9facbb21d9546aff800d1",
+        "revCount": 170,
         "type": "git",
         "url": "https://git.kwkaiser.io/kwkaiser/cubby"
       },
@@ -378,11 +378,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798573129,
-        "narHash": "sha256-+akzL40jdH0rJhOE1eeWabsnyaHXvb7yHxktn0v2xb4=",
+        "lastModified": 1798600324,
+        "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "20766afc95ef131102f8711d0f8f3b36afcb716d",
+        "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
         "type": "github"
       },
       "original": {
