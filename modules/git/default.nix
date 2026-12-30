@@ -49,7 +49,14 @@ let
             condition = "gitdir:${dir}/";
             contents.gpg.ssh.defaultKeyCommand = "${signingKeyCommand pkgs key}";
           }) osConfig.mine.git.directorySigningKeys
-        );
+        )
+        ++ lib.mapAttrsToList (dir: email: {
+          condition = "gitdir:${dir}/";
+          contents.user = {
+            name = email;
+            inherit email;
+          };
+        }) osConfig.mine.git.directoryEmails;
         settings = {
           user.name = osConfig.mine.email;
           user.email = osConfig.mine.email;
@@ -117,6 +124,14 @@ let
         "~/Documents/lila" = config.mine.git.signingKeys.work;
       };
       description = "Signing keys for repos under a directory, overriding mine.git.signingKey";
+    };
+    options.mine.git.directoryEmails = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = {
+        "~/Documents/personal" = "karl@kwkaiser.io";
+        "~/Documents/lila" = "kkaiser@lila.ai";
+      };
+      description = "Commit emails for repos under a directory, overriding mine.email";
     };
   };
 in
