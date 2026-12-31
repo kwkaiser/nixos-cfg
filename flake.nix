@@ -11,6 +11,7 @@
     #                            handy (modules/handy.nix)
     #   nixpkgs-darwin-cached-2: anki (modules/anki.nix),
     #                            colima (modules/docker.nix),
+    #                            opencode (modules/agent/_opencode.nix),
     #                            herdr (modules/herdr.nix)
     nixpkgs-darwin-cached.url = "github:nixos/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
 

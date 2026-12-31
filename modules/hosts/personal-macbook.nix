@@ -71,7 +71,10 @@
       system.defaults.dock.persistent-apps = ["${config.mine.homeDir}/Applications/Home Manager Apps/Firefox.app"];
 
       home-manager.users.${config.mine.username} = {
-        mine.agent.claude.enable = true;
+        mine.agent = {
+          claude.enable = true;
+          opencode.enable = true;
+        };
       };
     }
   );

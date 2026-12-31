@@ -57,6 +57,20 @@
               default = ".claude-${name}";
               description = "Claude Code config directory, relative to $HOME.";
             };
+
+            opencode = {
+              configDir = lib.mkOption {
+                type = lib.types.str;
+                default = "${config.xdg.configHome}/opencode-${name}";
+                description = "opencode config directory.";
+              };
+
+              db = lib.mkOption {
+                type = lib.types.str;
+                default = "${config.xdg.dataHome}/opencode/${name}.db";
+                description = "opencode database, which holds its sessions and credentials.";
+              };
+            };
           };
       });
 
@@ -86,6 +100,7 @@
         ./_defaults.nix
         ./_launcher.nix
         ./_mcp.nix
+        ./_opencode.nix
       ];
 
       options.mine.agent = {
@@ -102,7 +117,7 @@
             if enabledHarnesses == []
             then null
             else lib.head enabledHarnesses;
-          defaultText = lib.literalExpression "the first enabled harness";
+          defaultText = lib.literalExpression "the first enabled of claude, opencode";
           description = "Harness `agent` launches when no flag, directory or profile picks one.";
         };
 
@@ -165,5 +180,8 @@ in {
 
   config.darwin.modules.agent = {config, ...}: {
     home-manager.users.${config.mine.username}.imports = [hmModule];
+    homebrew.casks = lib.mkIf config.home-manager.users.${config.mine.username}.mine.agent.opencode.enable [
+      "opencode-desktop"
+    ];
   };
 }

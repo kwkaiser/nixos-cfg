@@ -34,11 +34,30 @@
         '')
         p.env)}
         claude_state() { ${claudeState p.claude.configDir}; }
+        opencode_config_dir=${lib.escapeShellArg p.opencode.configDir}
+        opencode_db=${lib.escapeShellArg p.opencode.db}
         ;;
     '')
     cfg.resolved);
 
+  opencodeCliLayer = config.xdg.configFile."opencode/home-manager-cli.json".source or null;
+
   profileEnvKeys = lib.unique (lib.concatMap (p: lib.attrNames p.env) (lib.attrValues cfg.resolved));
+
+  mcpJq = ''
+    def expand:
+      gsub("\\$\\{(?<name>[A-Za-z_][A-Za-z0-9_]*)(?::-(?<default>[^}]*))?\\}";
+        if .default == null or env[.name] != null then "{env:\(.name)}" else .default end);
+    def server:
+      if has("url")
+      then {type: "remote", url: (.url | expand)}
+           + (if has("headers") then {headers: (.headers | map_values(expand))} else {} end)
+           + (if .oauth.clientId then {oauth: {clientId: .oauth.clientId}} else {} end)
+      else {type: "local", command: ([.command] + (.args // []) | map(expand))}
+           + (if has("env") then {environment: (.env | map_values(expand))} else {} end)
+      end;
+    $base | .mcp.servers = ((.mcp.servers // {}) + ($mcp[0].mcpServers // {} | map_values(server)))
+  '';
 
   launchers = {
     claude = ''
@@ -71,6 +90,32 @@
       [ -z "$effort" ] || flags+=(--effort "$effort")
       exec ${pkgs.claude-code}/bin/claude "''${flags[@]}" "$@"
     '';
+
+    opencode = ''
+      export OPENCODE_CONFIG_DIR="$opencode_config_dir"
+      export OPENCODE_DB="$opencode_db"
+      session_flag=()
+      [ -z "$session" ] || session_flag=(--session "$session")
+      ${lib.optionalString (opencodeCliLayer != null) ''
+        OPENCODE_CLI_CONFIG_CONTENT="$(cat ${opencodeCliLayer})"
+        export OPENCODE_CLI_CONFIG_CONTENT
+      ''}
+      if [ -n "$model" ]; then
+        OPENCODE_CONFIG_CONTENT="$(${pkgs.jq}/bin/jq -cn --arg m "$model" --argjson base "''${OPENCODE_CONFIG_CONTENT:-{\}}" '$base + {model: $m}')"
+        export OPENCODE_CONFIG_CONTENT
+      fi
+      if [ -f .mcp.json ]; then
+        OPENCODE_CONFIG_CONTENT="$(${pkgs.jq}/bin/jq -cn --argjson base "''${OPENCODE_CONFIG_CONTENT:-{\}}" --slurpfile mcp .mcp.json '${mcpJq}')"
+        export OPENCODE_CONFIG_CONTENT
+      fi
+      [ -z "$effort" ] || echo "agent: opencode does not support --effort, ignoring '$effort'" >&2
+      flags=(--standalone --auto "''${session_flag[@]}")
+      if [ $# -gt 0 ]; then
+        flags+=(--prompt "$1")
+        shift
+      fi
+      exec ${config.programs.opencode.package}/bin/opencode "''${flags[@]}" "$@"
+    '';
   };
 
   harnessCases = lib.concatMapStrings (h: ''
@@ -84,7 +129,7 @@
     excludeShellChecks = ["SC1090" "SC2034" "SC2329"];
     text = ''
       usage() {
-        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [--model <model>] [--effort <effort>] [args...]" >&2
+        echo "usage: agent [--profile <${lib.concatStringsSep "|" (lib.attrNames cfg.profiles)}>] [--harness <${lib.concatStringsSep "|" cfg.enabledHarnesses}>] [--model <model>] [--effort <effort>] [--session <id>] [args...]" >&2
         exit 1
       }
 
@@ -102,8 +147,14 @@
       harness=""
       model=""
       effort=""
+      session=""
       while [ $# -gt 0 ]; do
         case "$1" in
+          -s | --session)
+            [ $# -ge 2 ] || usage
+            session="$2"
+            shift 2
+            ;;
           -m | --model)
             [ $# -ge 2 ] || usage
             model="$2"
