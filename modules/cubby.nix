@@ -92,7 +92,7 @@ let
       mcpProfile = if agent == null then null else agent.defaultProfile;
       settings.auto_tags = {
         enabled = true;
-        model = "openrouter/perplexity/pplx-decider-flash-v1.3:free";
+        model = "openrouter/~perplexity/pplx-decider-latest";
       };
       dictation = {
         enable = true;
@@ -108,7 +108,7 @@ let
       websearch.provider = "exa";
       providers.openrouter.body.provider.zdr = true;
     };
-    home.sessionVariables.OPENCODE_CONFIG = "${config.xdg.configHome}/cubby/opencode.json";
+    home.sessionVariables.OPENCODE_CONFIG = lib.mkDefault "${config.xdg.configHome}/cubby/opencode.json";
   };
 in
 {
